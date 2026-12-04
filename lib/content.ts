@@ -14,6 +14,7 @@ const pt = {
   summary: "10 anos construindo e evoluindo software: projetos corporativos de grande porte, integrações e produtos do zero.",
   nav: { log: "experiência", projects: "projetos", stack: "stack", contact: "contato" },
   cta: "Falar comigo",
+  copy: { action: "Copiar e-mail", done: "E-mail copiado.", fail: "Não foi possível copiar. O endereço é" },
   h: { log: "Experiência", projects: "Projetos", stack: "Stack", study: "Formação", contact: "Contato" },
   note: "Os clientes citados foram atendidos por meio das empresas em que trabalhei.",
   term: {
@@ -23,6 +24,7 @@ const pt = {
     help: "ajuda",
     clear: "limpar",
     opening: "abrindo",
+    goTo: "ir para a seção",
   },
   log: [
     { when: "mai/2023 – atual", role: "Engenheiro de Software Sênior", org: "SAUTER", text: "Inovação e desenvolvimento sob medida. Decisões técnicas e arquiteturais junto ao Tech Lead e à equipe de Arquitetura.", work: ["CIMED (atual): sustentação e evolução de soluções no Google Cloud", "Burger King FastDrive: solução construída desde a concepção, com React, React Native e Java", "Prati-Donaduzzi: funcionalidades e integrações no Google Cloud"] },
@@ -48,6 +50,7 @@ const en: typeof pt = {
   summary: "10 years building and evolving software: large corporate projects, integrations and products from scratch.",
   nav: { log: "experience", projects: "projects", stack: "stack", contact: "contact" },
   cta: "Get in touch",
+  copy: { action: "Copy email", done: "Email copied.", fail: "Could not copy. The address is" },
   h: { log: "Experience", projects: "Projects", stack: "Stack", study: "Education", contact: "Contact" },
   note: "Client work listed here was delivered through the companies that employed me.",
   term: {
@@ -57,6 +60,7 @@ const en: typeof pt = {
     help: "help",
     clear: "clear",
     opening: "opening",
+    goTo: "go to section",
   },
   log: [
     { when: "May 2023 – now", role: "Senior Software Engineer", org: "SAUTER", text: "Innovation and custom development. Technical and architectural decisions with the Tech Lead and Architecture team.", work: ["CIMED (current): maintaining and evolving solutions on Google Cloud", "Burger King FastDrive: built from conception with React, React Native and Java", "Prati-Donaduzzi: features and integrations on Google Cloud"] },

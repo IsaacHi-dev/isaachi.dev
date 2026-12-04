@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import CopyEmail from "@/components/CopyEmail";
 import Terminal from "@/components/Terminal";
 import { contact, content, stack, type Lang } from "@/lib/content";
 
@@ -24,14 +26,20 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <main id="top">
         <div className="split">
           <section className="pane intro">
-            <h1>Isaac<br />Henrique<span className="cursor" aria-hidden="true" /></h1>
+            <div className="who">
+              <span className="photo">
+                <Image src="/isaac.png" alt="Isaac Henrique" width={160} height={160} priority />
+              </span>
+              <h1>Isaac<br />Henrique<span className="cursor" aria-hidden="true" /></h1>
+            </div>
             <p className="role">{t.role}</p>
-            <p className="summary">{t.summary}</p>
             <p className="actions">
               <a className="cta" href={mail}>{t.cta}</a>
-              <a href={contact.linkedin}>LinkedIn</a>
+              <a className="alt" href={contact.linkedin}>LinkedIn</a>
+              <CopyEmail lang={lang} />
               <a href={contact.github}>GitHub</a>
             </p>
+            <p className="summary">{t.summary}</p>
           </section>
           <section className="pane">
             <p className="title">~/isaac</p>
@@ -90,7 +98,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <p className="big">{t.contactText}</p>
           <a className="mail" href={mail}>{contact.email}</a>
           <p className="actions">
-            <a href={contact.linkedin}>LinkedIn</a>
+            <CopyEmail lang={lang} />
+            <a className="alt" href={contact.linkedin}>LinkedIn</a>
             <a href={contact.github}>GitHub</a>
           </p>
         </section>
