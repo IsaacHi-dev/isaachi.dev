@@ -1,0 +1,86 @@
+export const contact = {
+  email: "isaac.isaac.henrique@gmail.com",
+  linkedin: "https://www.linkedin.com/in/isaac-henrique-802a53131",
+  github: "https://github.com/Isaachi1",
+};
+
+export const langs = ["pt", "en"] as const;
+export type Lang = (typeof langs)[number];
+
+const pt = {
+  htmlLang: "pt-BR",
+  title: "Isaac Henrique · Engenheiro de Software Sênior",
+  role: "Engenheiro de Software Sênior. Full stack com IA aplicada.",
+  summary: "10 anos construindo e evoluindo software: projetos corporativos de grande porte, integrações e produtos do zero.",
+  nav: { log: "experiência", projects: "projetos", stack: "stack", contact: "contato" },
+  cta: "Falar comigo",
+  h: { log: "Experiência", projects: "Projetos", stack: "Stack", study: "Formação", contact: "Contato" },
+  note: "Os clientes citados foram atendidos por meio das empresas em que trabalhei.",
+  term: {
+    label: "Digite um comando",
+    hint: "Digite um comando ou clique em um deles.",
+    unknown: "comando não encontrado. Tente: ajuda",
+    help: "ajuda",
+    clear: "limpar",
+    opening: "abrindo",
+  },
+  log: [
+    { when: "mai/2023 – atual", role: "Engenheiro de Software Sênior", org: "SAUTER", text: "Inovação e desenvolvimento sob medida. Decisões técnicas e arquiteturais junto ao Tech Lead e à equipe de Arquitetura.", work: ["CIMED (atual): sustentação e evolução de soluções no Google Cloud", "Burger King FastDrive: solução construída desde a concepção, com React, React Native e Java", "Prati-Donaduzzi: funcionalidades e integrações no Google Cloud"] },
+    { when: "set/2021 – fev/2023", role: "Desenvolvedor Pleno", org: "Zappts", text: "Aplicações web e mobile, com foco no segmento financeiro.", work: ["Porto Seguro: React, React Native, Objective-C, Android e WordPress", "Getnet: Java e Kotlin"] },
+    { when: "abr/2021 – set/2021", role: "Desenvolvedor Pleno", org: "Stefanini", text: "Interfaces web e mobile.", work: ["Cencosud: React e React Native", "SuperApp interno no ecossistema React"] },
+    { when: "ago/2018 – ago/2020", role: "Engenheiro de Software", org: "Locus", text: "Full stack web e mobile.", work: ["AG Club 7: plataforma de apostas esportivas com React, React Native e Django", "Caixa Rápido"] },
+    { when: "dez/2017 – ago/2018", role: "Desenvolvedor Full Stack Júnior", org: "Fusion by nstech", text: "Portal de rastreamento de encomendas e gestão de entregas.", work: ["Node.js, Vue.js e React; integração com PHP e PostgreSQL"] },
+  ],
+  projects: [
+    { file: "jayv-coder", name: "JayV Coder", meta: "Fundador e desenvolvedor", text: "Plataforma desktop multiagente de IA para programação, que orquestra Claude, Codex e Copilot. Roteamento de modelos, permissões, custos e validações automáticas com rollback.", tags: ["Tauri", "Rust", "Supabase", "Stripe", "Next.js"] },
+    { file: "meu-emissor", name: "Meu Emissor", meta: "2026", text: "Plataforma criada do zero para automatizar a emissão de documentos.", tags: ["React", "Supabase", "RabbitMQ", "Python"] },
+    { file: "onekey", name: "OneKey", meta: "2025", text: "Check-in digital para hotelaria, da concepção à entrega, com reconhecimento facial.", tags: ["React Native", "AWS", "Rekognition", "DynamoDB", "CI/CD"] },
+  ],
+  stackNames: ["Front-end e mobile", "Back-end e APIs", "Dados e mensageria", "Cloud e DevOps", "IA"],
+  study: ["Análise e Desenvolvimento de Sistemas, UniGrande (conclusão prevista: jul/2028)", "Microsoft Certified: Azure AI Fundamentals (nov/2026)", "Engenharia de Prompts (nov/2026)", "Scrum Foundation Professional Certificate (jul/2020)"],
+  contactText: "Tem uma vaga full stack? Me escreva.",
+};
+
+const en: typeof pt = {
+  htmlLang: "en",
+  title: "Isaac Henrique · Senior Software Engineer",
+  role: "Senior Software Engineer. Full stack with applied AI.",
+  summary: "10 years building and evolving software: large corporate projects, integrations and products from scratch.",
+  nav: { log: "experience", projects: "projects", stack: "stack", contact: "contact" },
+  cta: "Get in touch",
+  h: { log: "Experience", projects: "Projects", stack: "Stack", study: "Education", contact: "Contact" },
+  note: "Client work listed here was delivered through the companies that employed me.",
+  term: {
+    label: "Type a command",
+    hint: "Type a command or click one.",
+    unknown: "command not found. Try: help",
+    help: "help",
+    clear: "clear",
+    opening: "opening",
+  },
+  log: [
+    { when: "May 2023 – now", role: "Senior Software Engineer", org: "SAUTER", text: "Innovation and custom development. Technical and architectural decisions with the Tech Lead and Architecture team.", work: ["CIMED (current): maintaining and evolving solutions on Google Cloud", "Burger King FastDrive: built from conception with React, React Native and Java", "Prati-Donaduzzi: features and integrations on Google Cloud"] },
+    { when: "Sep 2021 – Feb 2023", role: "Mid-level Developer", org: "Zappts", text: "Web and mobile applications, focused on the financial sector.", work: ["Porto Seguro: React, React Native, Objective-C, Android and WordPress", "Getnet: Java and Kotlin"] },
+    { when: "Apr 2021 – Sep 2021", role: "Mid-level Developer", org: "Stefanini", text: "Web and mobile interfaces.", work: ["Cencosud: React and React Native", "Internal SuperApp in the React ecosystem"] },
+    { when: "Aug 2018 – Aug 2020", role: "Software Engineer", org: "Locus", text: "Full stack web and mobile.", work: ["AG Club 7: sports betting platform with React, React Native and Django", "Caixa Rápido"] },
+    { when: "Dec 2017 – Aug 2018", role: "Junior Full Stack Developer", org: "Fusion by nstech", text: "Parcel tracking and delivery management portal.", work: ["Node.js, Vue.js and React; integration with PHP and PostgreSQL"] },
+  ],
+  projects: [
+    { file: "jayv-coder", name: "JayV Coder", meta: "Founder and developer", text: "Multi-agent AI desktop platform for programming that orchestrates Claude, Codex and Copilot. Model routing, permissions, cost tracking and automated checks with rollback.", tags: ["Tauri", "Rust", "Supabase", "Stripe", "Next.js"] },
+    { file: "meu-emissor", name: "Meu Emissor", meta: "2026", text: "Platform built from scratch to automate document issuance.", tags: ["React", "Supabase", "RabbitMQ", "Python"] },
+    { file: "onekey", name: "OneKey", meta: "2025", text: "Digital hotel check-in, from conception to delivery, with face recognition.", tags: ["React Native", "AWS", "Rekognition", "DynamoDB", "CI/CD"] },
+  ],
+  stackNames: ["Front end and mobile", "Back end and APIs", "Data and messaging", "Cloud and DevOps", "AI"],
+  study: ["Systems Analysis and Development, UniGrande (expected: Jul 2028)", "Microsoft Certified: Azure AI Fundamentals (Nov 2026)", "Prompt Engineering (Nov 2026)", "Scrum Foundation Professional Certificate (Jul 2020)"],
+  contactText: "Hiring for a full stack role? Write to me.",
+};
+
+export const stack = [
+  "React · React Native · Next.js · TypeScript · JavaScript",
+  "Java · Kotlin · Python · Node.js · Spring Boot · NestJS · Django · REST · GraphQL",
+  "PostgreSQL · MongoDB · BigQuery · Kafka · RabbitMQ",
+  "GCP · AWS · Firebase · Apigee · Docker · GitHub Actions · GitLab CI/CD",
+  "LLMs · RAG · Prompt Engineering · agents · Claude · Codex · Copilot",
+];
+
+export const content: Record<Lang, typeof pt> = { pt, en };
