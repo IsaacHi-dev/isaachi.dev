@@ -14,11 +14,38 @@ export default function Terminal({ lang }: { lang: Lang }) {
   const [cursor, setCursor] = useState(0);
   const [value, setValue] = useState("");
   const screen = useRef<HTMLDivElement>(null);
+  // Self-demo: types "whoami" once when the terminal scrolls into view.
+  const demoDone = useRef(false);
+  const timers = useRef<number[]>([]);
+  const latestExecute = useRef<(raw: string) => void>(() => {});
   const keys = ["help", "ls", `cat tmuxlive`, `cd ${t.nav.contact}`, "whoami"];
 
   useEffect(() => {
     screen.current?.scrollTo(0, screen.current.scrollHeight);
   }, [lines]);
+
+  useEffect(() => {
+    const el = screen.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || demoDone.current) return;
+      demoDone.current = true;
+      io.disconnect();
+      const word = "whoami";
+      for (let n = 1; n <= word.length; n++)
+        timers.current.push(window.setTimeout(() => setValue(word.slice(0, n)), 400 + n * 90));
+      timers.current.push(window.setTimeout(() => latestExecute.current(word), 400 + word.length * 90 + 350));
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => { io.disconnect(); timers.current.forEach(clearTimeout); };
+  }, []);
+
+  // Any action by the visitor cancels the demo.
+  function stopDemo() {
+    demoDone.current = true;
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  }
 
   function execute(raw: string) {
     const cmd = raw.trim();
@@ -33,7 +60,10 @@ export default function Terminal({ lang }: { lang: Lang }) {
     setLines((l) => [...l, { cmd, result }]);
   }
 
+  latestExecute.current = execute;
+
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    stopDemo();
     if (e.ctrlKey && e.key.toLowerCase() === "l") {
       e.preventDefault();
       setLines([]);
@@ -77,14 +107,14 @@ export default function Terminal({ lang }: { lang: Lang }) {
       </div>
       <form onSubmit={(e) => { e.preventDefault(); execute(value); }}>
         <span className="ps1" aria-hidden="true">$</span>
-        <input value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={onKeyDown} aria-label={t.term.label}
+        <input value={value} onChange={(e) => { stopDemo(); setValue(e.target.value); }} onKeyDown={onKeyDown} aria-label={t.term.label}
           autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="help" />
       </form>
       <div className="keys">
         {keys.map((k) => (
-          <button type="button" key={k} onClick={() => execute(k)}>{k}</button>
+          <button type="button" key={k} onClick={() => { stopDemo(); execute(k); }}>{k}</button>
         ))}
-        <button type="button" className="clear" onClick={() => setLines([])}>{t.term.clearButton}</button>
+        <button type="button" className="clear" onClick={() => { stopDemo(); setLines([]); }}>{t.term.clearButton}</button>
       </div>
     </div>
   );
