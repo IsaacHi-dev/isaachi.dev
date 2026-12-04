@@ -11,7 +11,7 @@ type Props = { params: Promise<{ lang: string }> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => langs.map((lang) => ({ lang }));
-export const viewport: Viewport = { themeColor: "#070b14", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#020705", colorScheme: "dark" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = content[(await params).lang as Lang];

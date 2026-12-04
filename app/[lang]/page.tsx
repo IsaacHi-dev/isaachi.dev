@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
+import External from "@/components/External";
 import Terminal from "@/components/Terminal";
 import { contact, content, stack, type Lang } from "@/lib/content";
 
@@ -24,28 +25,28 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </header>
 
       <main id="top">
-        <div className="split">
-          <section className="pane intro">
-            <div className="who">
-              <span className="photo">
-                <Image src="/isaac.png" alt="Isaac Henrique" width={160} height={160} priority />
-              </span>
-              <h1>Isaac<br />Henrique<span className="cursor" aria-hidden="true" /></h1>
-            </div>
+        <div className="hero">
+          <section className="intro">
+            <h1>Isaac<br />Henrique<span className="cursor" aria-hidden="true">_</span></h1>
             <p className="role">{t.role}</p>
-            <p className="actions">
-              <a className="cta" href={mail}>{t.cta}</a>
-              <a className="alt" href={contact.linkedin}>LinkedIn</a>
-              <CopyEmail lang={lang} />
-              <a href={contact.github}>GitHub</a>
-            </p>
             <p className="summary">{t.summary}</p>
+            <p className="actions">
+              <External className="btn primary" href={contact.whatsapp}>{t.cta}</External>
+              <External className="btn" href={contact.linkedin}>LinkedIn</External>
+              <External className="btn" href={contact.github}>GitHub</External>
+            </p>
           </section>
-          <section className="pane">
-            <p className="title">~/isaac</p>
-            <Terminal lang={lang} />
-          </section>
+          <div className="portrait">
+            <span className="photo">
+              <Image src="/isaac.png" alt="Isaac Henrique" width={400} height={400} priority />
+            </span>
+          </div>
         </div>
+
+        <section className="pane" id="terminal" aria-label={t.terminal}>
+          <h2 className="title">{t.terminal} <span className="dim">visitor@isaachi.dev</span></h2>
+          <Terminal lang={lang} />
+        </section>
 
         <section className="pane" id="log">
           <h2 className="title">{t.h.log}</h2>
@@ -73,6 +74,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
                 <p className="tags">{p.tags.join(" · ")}</p>
+                {p.url && (
+                  <p className="actions">
+                    <External href={p.url}>{t.site}</External>
+                    {p.repo && <External href={p.repo}>{t.code}</External>}
+                  </p>
+                )}
               </div>
             </details>
           ))}
@@ -98,9 +105,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <p className="big">{t.contactText}</p>
           <a className="mail" href={mail}>{contact.email}</a>
           <p className="actions">
+            <External className="btn primary" href={contact.whatsapp}>WhatsApp</External>
+          </p>
+          <p className="actions">
             <CopyEmail lang={lang} />
-            <a className="alt" href={contact.linkedin}>LinkedIn</a>
-            <a href={contact.github}>GitHub</a>
+            <External className="btn" href={contact.linkedin}>LinkedIn</External>
+            <External href={contact.github}>GitHub</External>
           </p>
         </section>
       </main>

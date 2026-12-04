@@ -26,7 +26,9 @@ Engenheiro de Software Sênior, full stack com IA aplicada; 10 anos de experiên
 
 - Conteúdo em português e inglês.
 - Seções de conteúdo previstas: projetos, experiência profissional, textos.
-- Contato: e-mail e LinkedIn; sem telefone.
+- Contato: WhatsApp (botão principal), e-mail e LinkedIn.
+- Referência visual do usuário: https://cyberleek.co.uk; o visual anterior foi considerado gritante.
+- Projeto TmuxLive (https://tmuxlive.github.io/tmuxlive) incluído a pedido do usuário.
 - Seção de textos fica de fora até existir o primeiro texto.
 - Visual definido pelo usuário: dev / cyber / hacking.
 

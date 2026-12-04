@@ -1,4 +1,5 @@
 export const contact = {
+  whatsapp: "https://wa.me/5581989653114",
   email: "isaac.isaac.henrique@gmail.com",
   linkedin: "https://www.linkedin.com/in/isaac-henrique-802a53131",
   github: "https://github.com/Isaachi1",
@@ -7,6 +8,8 @@ export const contact = {
 export const langs = ["pt", "en"] as const;
 export type Lang = (typeof langs)[number];
 
+type Project = { file: string; name: string; meta: string; text: string; tags: string[]; url?: string; repo?: string };
+
 const pt = {
   htmlLang: "pt-BR",
   title: "Isaac Henrique · Engenheiro de Software Sênior",
@@ -14,15 +17,19 @@ const pt = {
   summary: "10 anos construindo e evoluindo software: projetos corporativos de grande porte, integrações e produtos do zero.",
   nav: { log: "experiência", projects: "projetos", stack: "stack", contact: "contato" },
   cta: "Falar comigo",
+  site: "Abrir site",
+  code: "Ver código",
+  terminal: "Terminal",
   copy: { action: "Copiar e-mail", done: "E-mail copiado.", fail: "Não foi possível copiar. O endereço é" },
   h: { log: "Experiência", projects: "Projetos", stack: "Stack", study: "Formação", contact: "Contato" },
   note: "Os clientes citados foram atendidos por meio das empresas em que trabalhei.",
   term: {
     label: "Digite um comando",
-    hint: "Digite um comando ou clique em um deles.",
-    unknown: "comando não encontrado. Tente: ajuda",
+    hint: "Digite help, ls ou cat tmuxlive. Ou clique em um comando.",
+    unknown: "comando não encontrado. Tente: help",
     help: "ajuda",
     clear: "limpar",
+    clearButton: "Limpar terminal",
     opening: "abrindo",
     goTo: "ir para a seção",
   },
@@ -34,10 +41,11 @@ const pt = {
     { when: "dez/2017 – ago/2018", role: "Desenvolvedor Full Stack Júnior", org: "Fusion by nstech", text: "Portal de rastreamento de encomendas e gestão de entregas.", work: ["Node.js, Vue.js e React; integração com PHP e PostgreSQL"] },
   ],
   projects: [
+    { file: "tmuxlive", name: "TmuxLive", meta: "Código aberto (MIT)", text: "Aplicativo desktop que conecta a uma ou mais VPSes por HTTPS, sem SSH, e abre cada sessão tmux em uma aba. Se a conexão cai, a sessão continua no servidor e a aba reconecta sozinha.", tags: ["Rust", "tmux", "HTTPS", "Linux · macOS · Windows"], url: "https://tmuxlive.github.io/tmuxlive/", repo: "https://github.com/TmuxLive/tmuxlive" },
     { file: "jayv-coder", name: "JayV Coder", meta: "Fundador e desenvolvedor", text: "Plataforma desktop multiagente de IA para programação, que orquestra Claude, Codex e Copilot. Roteamento de modelos, permissões, custos e validações automáticas com rollback.", tags: ["Tauri", "Rust", "Supabase", "Stripe", "Next.js"] },
     { file: "meu-emissor", name: "Meu Emissor", meta: "2026", text: "Plataforma criada do zero para automatizar a emissão de documentos.", tags: ["React", "Supabase", "RabbitMQ", "Python"] },
     { file: "onekey", name: "OneKey", meta: "2025", text: "Check-in digital para hotelaria, da concepção à entrega, com reconhecimento facial.", tags: ["React Native", "AWS", "Rekognition", "DynamoDB", "CI/CD"] },
-  ],
+  ] as Project[],
   stackNames: ["Front-end e mobile", "Back-end e APIs", "Dados e mensageria", "Cloud e DevOps", "IA"],
   study: ["Análise e Desenvolvimento de Sistemas, UniGrande (conclusão prevista: jul/2028)", "Microsoft Certified: Azure AI Fundamentals (nov/2026)", "Engenharia de Prompts (nov/2026)", "Scrum Foundation Professional Certificate (jul/2020)"],
   contactText: "Tem uma vaga full stack? Me escreva.",
@@ -50,15 +58,19 @@ const en: typeof pt = {
   summary: "10 years building and evolving software: large corporate projects, integrations and products from scratch.",
   nav: { log: "experience", projects: "projects", stack: "stack", contact: "contact" },
   cta: "Get in touch",
+  site: "Open site",
+  code: "View code",
+  terminal: "Terminal",
   copy: { action: "Copy email", done: "Email copied.", fail: "Could not copy. The address is" },
   h: { log: "Experience", projects: "Projects", stack: "Stack", study: "Education", contact: "Contact" },
   note: "Client work listed here was delivered through the companies that employed me.",
   term: {
     label: "Type a command",
-    hint: "Type a command or click one.",
+    hint: "Type help, ls or cat tmuxlive. Or click a command.",
     unknown: "command not found. Try: help",
     help: "help",
     clear: "clear",
+    clearButton: "Clear terminal",
     opening: "opening",
     goTo: "go to section",
   },
@@ -70,6 +82,7 @@ const en: typeof pt = {
     { when: "Dec 2017 – Aug 2018", role: "Junior Full Stack Developer", org: "Fusion by nstech", text: "Parcel tracking and delivery management portal.", work: ["Node.js, Vue.js and React; integration with PHP and PostgreSQL"] },
   ],
   projects: [
+    { file: "tmuxlive", name: "TmuxLive", meta: "Open source (MIT)", text: "Desktop app that connects to one or more VPSes over HTTPS, without SSH, and opens each tmux session in a tab. If the connection drops, the session keeps running on the server and the tab reconnects on its own.", tags: ["Rust", "tmux", "HTTPS", "Linux · macOS · Windows"], url: "https://tmuxlive.github.io/tmuxlive/", repo: "https://github.com/TmuxLive/tmuxlive" },
     { file: "jayv-coder", name: "JayV Coder", meta: "Founder and developer", text: "Multi-agent AI desktop platform for programming that orchestrates Claude, Codex and Copilot. Model routing, permissions, cost tracking and automated checks with rollback.", tags: ["Tauri", "Rust", "Supabase", "Stripe", "Next.js"] },
     { file: "meu-emissor", name: "Meu Emissor", meta: "2026", text: "Platform built from scratch to automate document issuance.", tags: ["React", "Supabase", "RabbitMQ", "Python"] },
     { file: "onekey", name: "OneKey", meta: "2025", text: "Digital hotel check-in, from conception to delivery, with face recognition.", tags: ["React Native", "AWS", "Rekognition", "DynamoDB", "CI/CD"] },
