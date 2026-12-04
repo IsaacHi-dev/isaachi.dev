@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Martian_Mono, Red_Hat_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
-import { content, langs, type Lang } from "@/lib/content";
+import { content, langs, site, type Lang } from "@/lib/content";
 import "../globals.css";
 
 const display = Martian_Mono({ subsets: ["latin"], variable: "--display", axes: ["wdth"] });
@@ -14,14 +14,29 @@ export const generateStaticParams = () => langs.map((lang) => ({ lang }));
 export const viewport: Viewport = { themeColor: "#020705", colorScheme: "dark" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const t = content[(await params).lang as Lang];
-  if (!t) return {};
   const { lang } = await params;
+  const t = content[lang as Lang];
+  if (!t) return {};
+  const other = langs.find((l) => l !== lang)!;
   return {
-    metadataBase: new URL("https://isaachi.dev"),
+    metadataBase: new URL(site),
     title: t.title,
-    description: t.summary,
-    alternates: { canonical: `/${lang}`, languages: { "pt-BR": "/pt", en: "/en" } },
+    description: t.description,
+    authors: [{ name: "Isaac Henrique", url: site }],
+    alternates: { canonical: `/${lang}`, languages: { "pt-BR": "/pt", en: "/en", "x-default": "/pt" } },
+    openGraph: {
+      type: "profile",
+      url: `/${lang}`,
+      siteName: "isaachi.dev",
+      title: t.title,
+      description: t.description,
+      locale: t.ogLocale,
+      alternateLocale: [content[other].ogLocale],
+      firstName: "Isaac",
+      lastName: "Henrique",
+    },
+    twitter: { card: "summary_large_image", title: t.title, description: t.description },
+    robots: { index: true, follow: true },
   };
 }
 

@@ -5,6 +5,8 @@ export const contact = {
   github: "https://github.com/Isaachi1",
 };
 
+export const site = "https://isaachi.dev";
+
 export const langs = ["pt", "en"] as const;
 export type Lang = (typeof langs)[number];
 
@@ -13,6 +15,8 @@ type Project = { file: string; name: string; meta: string; text: string; tags: s
 const pt = {
   htmlLang: "pt-BR",
   title: "Isaac Henrique · Engenheiro de Software Sênior",
+  description: "Isaac Henrique, Engenheiro de Software Sênior full stack com IA aplicada. 10 anos com React, React Native, Node.js, Java, Python, Google Cloud e AWS.",
+  ogLocale: "pt_BR",
   role: "Engenheiro de Software Sênior. Full stack com IA aplicada.",
   summary: "10 anos construindo e evoluindo software: projetos corporativos de grande porte, integrações e produtos do zero.",
   nav: { log: "experiência", projects: "projetos", stack: "stack", contact: "contato" },
@@ -55,6 +59,8 @@ const pt = {
 const en: typeof pt = {
   htmlLang: "en",
   title: "Isaac Henrique · Senior Software Engineer",
+  description: "Isaac Henrique, Senior Full Stack Software Engineer with applied AI. 10 years with React, React Native, Node.js, Java, Python, Google Cloud and AWS.",
+  ogLocale: "en_US",
   role: "Senior Software Engineer. Full stack with applied AI.",
   summary: "10 years building and evolving software: large corporate projects, integrations and products from scratch.",
   nav: { log: "experience", projects: "projects", stack: "stack", contact: "contact" },

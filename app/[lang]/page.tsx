@@ -3,14 +3,28 @@ import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
 import External from "@/components/External";
 import Terminal from "@/components/Terminal";
-import { contact, content, stack, type Lang } from "@/lib/content";
+import { contact, content, site, stack, type Lang } from "@/lib/content";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang;
   const t = content[lang];
   const mail = `mailto:${contact.email}`;
+  // Structured data for search engines.
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Isaac Henrique",
+    url: `${site}/${lang}`,
+    image: `${site}/isaac.png`,
+    jobTitle: t.role,
+    worksFor: { "@type": "Organization", name: "SAUTER" },
+    email: `mailto:${contact.email}`,
+    sameAs: [contact.linkedin, contact.github],
+    knowsAbout: stack.flatMap((s) => s.split(" · ")),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <header className="bar">
         <a className="host" href="#top">isaachi.dev</a>
         <nav>
