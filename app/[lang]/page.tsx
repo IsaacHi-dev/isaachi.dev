@@ -29,6 +29,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <section className="intro">
             <h1>Isaac<br />Henrique<span className="cursor" aria-hidden="true">_</span></h1>
             <p className="role">{t.role}</p>
+            <p className="now">
+              <strong>{t.now.label}</strong>
+              <a href="#log">{t.now.text}</a>
+            </p>
             <p className="summary">{t.summary}</p>
             <p className="actions">
               <External className="btn primary" href={contact.whatsapp}>{t.cta}</External>
@@ -51,9 +55,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <section className="pane" id="log">
           <h2 className="title">{t.h.log}</h2>
           <ol className="log">
-            {t.log.map((j) => (
-              <li key={j.org}>
-                <p className="when">{j.when}</p>
+            {t.log.map((j, i) => (
+              // The first entry is the current job.
+              <li key={j.org} className={i === 0 ? "current" : undefined}>
+                <p className="when">
+                  {j.when}
+                  {i === 0 && <strong className="badge">{t.now.label}</strong>}
+                </p>
                 <div>
                   <h3>{j.role} <span>@ {j.org}</span></h3>
                   <p>{j.text}</p>

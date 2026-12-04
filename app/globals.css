@@ -45,6 +45,10 @@ h1 { font-size: clamp(2.1rem, 5.6vw, 4.25rem); line-height: 1.02; font-stretch: 
 @keyframes blink { 50% { opacity: 0; } }
 .role { font-size: 1.1rem; max-width: 40ch; }
 .summary { color: var(--dim); max-width: 56ch; }
+.now { display: grid; gap: 0.15rem; max-width: 56ch; padding: 0.8rem 1rem; border: 1px solid rgba(146, 236, 108, 0.45); background: rgba(146, 236, 108, 0.07); }
+.now strong { color: var(--green); }
+.now a { color: var(--text); text-decoration: none; }
+.now a:hover { text-decoration: underline; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 0.75rem; }
 
 .btn { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.25rem; border: 1px solid rgba(98, 207, 220, 0.35); background: rgba(98, 207, 220, 0.04); color: var(--cyan); font-weight: 700; text-decoration: none;
@@ -85,6 +89,10 @@ h3 span { color: var(--green); white-space: nowrap; }
 .log ul { margin-top: 0.6rem; color: var(--dim); max-width: 75ch; }
 .log ul li { padding-left: 2ch; text-indent: -2ch; }
 .log ul li::before { content: "+ "; color: var(--green); }
+.log > li.current { background: rgba(146, 236, 108, 0.07); padding-block: 2.25rem; }
+.current h3 { font-size: 1.2rem; }
+.current ul { color: var(--text); }
+.badge { display: table; margin-top: 0.6rem; padding: 0.1rem 0.6rem; background: var(--green); color: #04130a; }
 .foot { padding: 0.75rem 1.25rem; }
 
 details + details { border-top: 1px solid var(--line); }
