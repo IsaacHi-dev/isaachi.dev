@@ -33,8 +33,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           ))}
         </nav>
         <span className="langs">
-          <Link href="/pt" aria-current={lang === "pt" ? "page" : undefined}>PT</Link>
-          <Link href="/en" aria-current={lang === "en" ? "page" : undefined}>EN</Link>
+          <Link href="/pt" hrefLang="pt-BR" lang="pt-BR" aria-current={lang === "pt" ? "page" : undefined}>PT</Link>
+          <Link href="/en" hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</Link>
         </span>
       </header>
 
@@ -61,7 +61,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </div>
 
-        <section className="pane" id="terminal" aria-label={t.terminal}>
+        <section className="pane" id="terminal">
           <h2 className="title">{t.terminal} <span className="dim">visitor@isaachi.dev</span></h2>
           <Terminal lang={lang} />
         </section>

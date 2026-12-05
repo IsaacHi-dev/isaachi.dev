@@ -47,7 +47,7 @@ export function run(lang: Lang, input: string, history: string[]): Result {
   const rest = args.filter((a) => !a.startsWith("-"));
   const arg = rest.join(" ");
   const text = (value: string): Result => ({ type: "text", text: value });
-  const missing = (value: string) => text(`${cmd}: ${value}: No such file or directory`);
+  const missing = (value: string) => text(`${cmd}: ${value}: ${t.term.missing}`);
 
   if (cmd === "help" || cmd === "ajuda" || cmd === "man")
     return text("ls [dir]      cd <dir>     cat <file>\npwd           whoami       echo <text>\ndate          history      uname -a\nlang pt|en    clear        exit");
@@ -58,7 +58,7 @@ export function run(lang: Lang, input: string, history: string[]): Result {
   if (cmd === "date") return text(new Date().toString());
   if (cmd === "history") return text([...history, input].map((h, i) => `${String(i + 1).padStart(4)}  ${h}`).join("\n"));
   if (cmd === "uname") return text(flags.includes("-a") ? "Linux isaachi.dev web x86_64 GNU/Linux" : "Linux");
-  if (cmd === "sudo") return text("visitor is not in the sudoers file.");
+  if (cmd === "sudo") return text(t.term.sudo);
   if (cmd === "exit") return { type: "goto", hash: "#top", text: "logout" };
   if (cmd === "pt" || cmd === "en") return { type: "lang", lang: cmd };
   if (cmd === "lang") return arg === "pt" || arg === "en" ? { type: "lang", lang: arg } : text("usage: lang pt|en");
@@ -86,7 +86,7 @@ export function run(lang: Lang, input: string, history: string[]): Result {
           ...(p.repo ? [{ label: t.code, href: p.repo }] : []),
         ],
       };
-    return findSection(arg) ? text(`cat: ${arg}: Is a directory`) : missing(arg);
+    return findSection(arg) ? text(`cat: ${arg}: ${t.term.isDir}`) : missing(arg);
   }
 
   // A section name on its own also works.

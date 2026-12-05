@@ -13,6 +13,8 @@ export default function Terminal({ lang }: { lang: Lang }) {
   const [history, setHistory] = useState<string[]>([]);
   const [cursor, setCursor] = useState(0);
   const [value, setValue] = useState("");
+  // The output is announced only after the visitor acts, not during the self-demo.
+  const [acted, setActed] = useState(false);
   const screen = useRef<HTMLDivElement>(null);
   // Self-demo: types "whoami" once when the terminal scrolls into view.
   const demoDone = useRef(false);
@@ -42,6 +44,7 @@ export default function Terminal({ lang }: { lang: Lang }) {
 
   // Any action by the visitor cancels the demo.
   function stopDemo() {
+    setActed(true);
     demoDone.current = true;
     timers.current.forEach(clearTimeout);
     timers.current = [];
@@ -89,7 +92,7 @@ export default function Terminal({ lang }: { lang: Lang }) {
 
   return (
     <div className="shell">
-      <div className="screen" ref={screen} aria-live="polite" tabIndex={0}>
+      <div className="screen" ref={screen} role="log" aria-label={t.term.output} aria-live={acted ? "polite" : "off"} tabIndex={0}>
         {lines.length === 0 && <p className="dim">{t.term.hint}</p>}
         {lines.map((l, i) => (
           <div key={i}>

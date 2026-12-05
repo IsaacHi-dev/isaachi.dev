@@ -39,6 +39,10 @@ const pt = {
     clearButton: "Limpar terminal",
     opening: "abrindo",
     goTo: "ir para a seção",
+    output: "Saída do terminal",
+    missing: "arquivo ou diretório não encontrado",
+    isDir: "é um diretório",
+    sudo: "visitor não está no arquivo sudoers.",
   },
   log: [
     { when: "mai/2023 – atual", role: "Engenheiro de Software Sênior", org: "SAUTER", text: "Inovação e desenvolvimento sob medida. Decisões técnicas e arquiteturais junto ao Tech Lead e à equipe de Arquitetura.", work: ["CIMED (atual): sustentação e evolução de soluções no Google Cloud", "Burger King FastDrive: solução construída desde a concepção, com React, React Native e Java", "Prati-Donaduzzi: funcionalidades e integrações no Google Cloud"] },
@@ -86,6 +90,10 @@ const en: typeof pt = {
     clearButton: "Clear terminal",
     opening: "opening",
     goTo: "go to section",
+    output: "Terminal output",
+    missing: "No such file or directory",
+    isDir: "Is a directory",
+    sudo: "visitor is not in the sudoers file.",
   },
   log: [
     { when: "May 2023 – now", role: "Senior Software Engineer", org: "SAUTER", text: "Innovation and custom development. Technical and architectural decisions with the Tech Lead and Architecture team.", work: ["CIMED (current): maintaining and evolving solutions on Google Cloud", "Burger King FastDrive: built from conception with React, React Native and Java", "Prati-Donaduzzi: features and integrations on Google Cloud"] },
