@@ -54,7 +54,7 @@ const pt = {
   ] as Project[],
   stackNames: ["Front-end e mobile", "Back-end e APIs", "Dados e mensageria", "Cloud e DevOps", "IA"],
   study: ["Análise e Desenvolvimento de Sistemas, UniGrande (conclusão prevista: jul/2028)", "Microsoft Certified: Azure AI Fundamentals (nov/2026)", "Engenharia de Prompts (nov/2026)", "Scrum Foundation Professional Certificate (jul/2020)"],
-  contactText: "Tem uma vaga full stack? Me escreva.",
+  contactText: "Tem uma vaga full stack?",
 };
 
 const en: typeof pt = {
@@ -99,7 +99,7 @@ const en: typeof pt = {
   ],
   stackNames: ["Front end and mobile", "Back end and APIs", "Data and messaging", "Cloud and DevOps", "AI"],
   study: ["Systems Analysis and Development, UniGrande (expected: Jul 2028)", "Microsoft Certified: Azure AI Fundamentals (Nov 2026)", "Prompt Engineering (Nov 2026)", "Scrum Foundation Professional Certificate (Jul 2020)"],
-  contactText: "Hiring for a full stack role? Write to me.",
+  contactText: "Hiring for a full stack role?",
 };
 
 export const stack = [
