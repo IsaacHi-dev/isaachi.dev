@@ -96,9 +96,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
                 <p className="tags">{p.tags.join(" · ")}</p>
-                {p.url && (
+                {(p.url || p.repo) && (
                   <p className="actions">
-                    <External href={p.url}>{t.site}</External>
+                    {p.url && <External href={p.url}>{t.site}</External>}
                     {p.repo && <External href={p.repo}>{t.code}</External>}
                   </p>
                 )}
