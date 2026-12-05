@@ -98,7 +98,11 @@ h3 span { color: var(--green); white-space: nowrap; }
 .foot { padding: 0.75rem 1.25rem; }
 
 details + details { border-top: 1px solid var(--line); }
-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 1.1rem 1.25rem; cursor: pointer; }
+summary { display: grid; gap: 0.3rem; padding: 1.1rem 1.25rem; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+.short { padding-left: 4ch; max-width: 70ch; }
+details[open] .short { display: none; }
 summary:hover, details[open] summary { background: rgba(130, 235, 120, 0.05); }
 .file { color: var(--green); font-weight: 700; }
 .file::before { content: "+ "; color: var(--cyan); }

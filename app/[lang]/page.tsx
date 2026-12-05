@@ -90,8 +90,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <section className="pane" id="projects">
           <h2 className="title">{t.h.projects}</h2>
           {t.projects.map((p, i) => (
-            <details key={p.file} name="project" open={i === 0}>
-              <summary><span className="file">{p.file}/</span><span className="dim">{p.meta}</span></summary>
+            // The two strongest projects start open; several can be open at once.
+            <details key={p.file} open={i < 2}>
+              <summary>
+                <span className="head"><span className="file">{p.file}/</span><span className="dim">{p.meta}</span></span>
+                <span className="short">{p.short}</span>
+              </summary>
               <div className="body">
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
