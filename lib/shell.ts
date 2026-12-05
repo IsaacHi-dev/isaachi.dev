@@ -1,4 +1,4 @@
-import { content, contact, langs, stack, type Lang } from "@/lib/content";
+import { content, contact, langs, stack, whatsapp, type Lang } from "@/lib/content";
 
 export const sections = ["log", "projects", "stack", "contact"] as const;
 export type Section = (typeof sections)[number];
@@ -32,7 +32,7 @@ function show(lang: Lang, id: Section): Result {
     type: "text",
     text: "",
     links: [
-      { label: "WhatsApp", href: contact.whatsapp },
+      { label: "WhatsApp", href: whatsapp(lang) },
       { label: contact.email, href: `mailto:${contact.email}` },
       { label: "LinkedIn", href: contact.linkedin },
     ],

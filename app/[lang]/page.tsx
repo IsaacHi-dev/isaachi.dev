@@ -3,7 +3,7 @@ import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
 import External from "@/components/External";
 import Terminal from "@/components/Terminal";
-import { contact, content, site, stack, type Lang } from "@/lib/content";
+import { contact, content, site, stack, whatsapp, type Lang } from "@/lib/content";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang;
@@ -49,9 +49,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </p>
             <p className="summary">{t.summary}</p>
             <p className="actions">
-              <External className="btn primary" href={contact.whatsapp}>{t.cta}</External>
+              <External className="btn primary" href={whatsapp(lang)}>{t.cta}</External>
+              <a className="btn" href={mail}>{t.email}</a>
               <External className="btn" href={contact.linkedin}>LinkedIn</External>
-              <External className="btn" href={contact.github}>GitHub</External>
             </p>
           </section>
           <div className="portrait">
@@ -127,15 +127,16 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <p className="big">{t.contactText}</p>
           <a className="mail" href={mail}>{contact.email}</a>
           <p className="actions">
-            <External className="btn primary" href={contact.whatsapp}>WhatsApp</External>
-          </p>
-          <p className="actions">
+            <External className="btn primary" href={whatsapp(lang)}>{t.cta}</External>
             <CopyEmail lang={lang} />
             <External className="btn" href={contact.linkedin}>LinkedIn</External>
-            <External href={contact.github}>GitHub</External>
           </p>
         </section>
       </main>
+      <footer className="site-foot">
+        <span>isaachi.dev</span>
+        <External href={contact.github}>GitHub</External>
+      </footer>
     </>
   );
 }

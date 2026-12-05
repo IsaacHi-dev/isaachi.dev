@@ -18,7 +18,7 @@ export default function CopyEmail({ lang }: { lang: Lang }) {
 
   return (
     <span className="copy">
-      <button type="button" onClick={copy}>{t.action}</button>
+      <button type="button" className="btn" onClick={copy}>{t.action}</button>
       <span role="status">{status}</span>
     </span>
   );

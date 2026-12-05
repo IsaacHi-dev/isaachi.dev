@@ -113,6 +113,7 @@ dt { color: var(--green); }
 .contact { padding-bottom: 2.5rem; }
 .contact > :not(.title) { margin: 1.5rem 1.25rem 0; }
 .big { font: 700 clamp(1.35rem, 3.2vw, 2.1rem)/1.25 var(--display), monospace; }
+.site-foot { display: flex; justify-content: space-between; gap: 1rem; max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; color: var(--dim); border-top: 1px solid var(--line); }
 .mail { display: inline-block; font-size: clamp(1rem, 2.5vw, 1.3rem); overflow-wrap: anywhere; }
 
 @media (max-width: 760px) {

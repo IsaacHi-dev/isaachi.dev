@@ -20,7 +20,9 @@ const pt = {
   role: "Engenheiro de Software Sênior. Full stack com IA aplicada.",
   summary: "10 anos construindo e evoluindo software: projetos corporativos de grande porte, integrações e produtos do zero.",
   nav: { log: "experiência", projects: "projetos", stack: "stack", contact: "contato" },
-  cta: "Falar comigo",
+  cta: "Chamar no WhatsApp",
+  email: "E-mail",
+  waText: "Olá, Isaac! Vi seu site isaachi.dev e gostaria de conversar.",
   now: { label: "Atualmente", text: "Engenheiro de Software Sênior na SAUTER." },
   site: "Abrir site",
   code: "Ver código",
@@ -65,7 +67,9 @@ const en: typeof pt = {
   role: "Senior Software Engineer. Full stack with applied AI.",
   summary: "10 years building and evolving software: large corporate projects, integrations and products from scratch.",
   nav: { log: "experience", projects: "projects", stack: "stack", contact: "contact" },
-  cta: "Get in touch",
+  cta: "Message on WhatsApp",
+  email: "Email",
+  waText: "Hi Isaac, I found your site isaachi.dev and would like to talk.",
   now: { label: "Currently", text: "Senior Software Engineer at SAUTER." },
   site: "Open site",
   code: "View code",
@@ -111,3 +115,6 @@ export const stack = [
 ];
 
 export const content: Record<Lang, typeof pt> = { pt, en };
+
+/** WhatsApp link with a greeting already typed in the visitor's language. */
+export const whatsapp = (lang: Lang) => `${contact.whatsapp}?text=${encodeURIComponent(content[lang].waText)}`;
