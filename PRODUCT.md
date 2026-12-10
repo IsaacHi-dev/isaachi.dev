@@ -20,7 +20,7 @@ Site pessoal isaachi.dev. Apresenta projetos publicados, experiência profission
 
 ## Positioning
 
-Engenheiro de Software Sênior, full stack com IA aplicada; 10 anos de experiência (segundo o CV). Atua em projetos corporativos de grande porte, integrações e produtos do zero.
+Engenheiro de Software Sênior, full stack com IA aplicada; experiência desde dez/2017 (cerca de 9 anos; o CV fala em 10, mas o primeiro emprego listado começa em dez/2017, por isso o site diz "desde 2017"). Atua em projetos corporativos de grande porte, integrações e produtos do zero.
 
 ## Capabilities and Constraints
 
@@ -44,7 +44,7 @@ Fonte principal: CV em PDF enviado pelo usuário (fora do repositório). GitHub:
 
 - Experiência: SAUTER, Engenheiro de Software Sênior (mai/2023 até hoje; alocado na CIMED; também Burger King FastDrive e Prati-Donaduzzi). ZAPPTS, Pleno (set/2021 a fev/2023; Porto Seguro, Getnet). Stefanini, Pleno (abr a set/2021; Cencosud). Locus, Engenheiro de Software (ago/2018 a ago/2020). Fusion by nstech, Full Stack Júnior (dez/2017 a ago/2018).
 - Clientes foram atendidos por meio das empresas empregadoras; nunca apresentá-los como clientes diretos.
-- Projetos selecionados: JayV Coder (autoral; desktop multiagente de IA; Tauri, Rust, Supabase, Stripe, Next.js), Meu Emissor (2026), OneKey (2025; check-in hoteleiro; React Native, AWS).
+- Projetos selecionados: Soren Coder (autoral; antigo JayV Coder; desktop multiagente de IA; Tauri, Rust, Supabase, Stripe, Next.js), Meu Emissor (2026; Isaac foi o engenheiro de todo o desenvolvimento; emissão de certidões jurídicas por CPF/CNPJ; https://meuemissor.com), OneKey (2025; check-in hoteleiro; React Native, AWS).
 - Formação: ADS na UniGrande (conclusão prevista jul/2028); Engenharia de Software, 6 períodos, não concluída.
 - Certificações: Azure AI Fundamentals (nov/2026), Engenharia de Prompts (nov/2026), Scrum Foundation (jul/2020); certificado Google Cloud previsto para dez/2026, ainda não obtido.
 - Ausentes: textos/artigos, imagens e links de demonstração dos projetos. Não inventar métricas nem depoimentos.
