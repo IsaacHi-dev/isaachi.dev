@@ -18,24 +18,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = content[lang as Lang];
   if (!t) return {};
   const other = langs.find((l) => l !== lang)!;
+  // Defaults for the home (learning) page; other pages override title, description, alternates and openGraph.
   return {
     metadataBase: new URL(site),
-    title: t.title,
-    description: t.description,
+    title: t.learn.title,
+    description: t.learn.description,
     authors: [{ name: "Isaac Henrique", url: site }],
     alternates: { canonical: `/${lang}`, languages: { "pt-BR": "/pt", en: "/en", "x-default": "/pt" } },
     openGraph: {
-      type: "profile",
+      type: "website",
       url: `/${lang}`,
       siteName: "isaachi.dev",
-      title: t.title,
-      description: t.description,
+      title: t.learn.title,
+      description: t.learn.description,
       locale: t.ogLocale,
       alternateLocale: [content[other].ogLocale],
-      firstName: "Isaac",
-      lastName: "Henrique",
     },
-    twitter: { card: "summary_large_image", title: t.title, description: t.description },
+    twitter: { card: "summary_large_image", title: t.learn.title, description: t.learn.description },
     robots: { index: true, follow: true },
   };
 }

@@ -61,6 +61,22 @@ const pt = {
   stackNames: ["Front-end e mobile", "Back-end e APIs", "Dados e mensageria", "Cloud e DevOps", "IA"],
   study: ["Análise e Desenvolvimento de Sistemas, UniGrande (conclusão prevista: jul/2028)", "Microsoft Certified: Azure AI Fundamentals (nov/2026)", "Engenharia de Prompts (nov/2026)", "Scrum Foundation Professional Certificate (jul/2020)"],
   contactText: "Tem uma vaga full stack?",
+  learn: {
+    title: "Isaac Henrique · Aprendizado em IA e engenharia de software",
+    description: "Textos e material de estudo de Isaac Henrique, Engenheiro de Software Sênior, sobre IA aplicada, LLMs, agentes e engenharia de software.",
+    nav: { posts: "textos", resources: "material", career: "trajetória", contact: "contato" },
+    lead: "Aprendizado",
+    intro: "Textos e material de estudo sobre IA aplicada, LLMs, agentes e engenharia de software. Escrevo o que estou aprendendo e organizo as fontes que uso.",
+    careerLink: "Ver minha trajetória profissional",
+    posts: "Textos",
+    empty: "Nenhum texto publicado ainda. O primeiro está a caminho; enquanto isso, o material de estudo abaixo é o que estou usando.",
+    draft: "rascunho",
+    resources: "Material de estudo",
+    resourcesNote: "Repositórios públicos de terceiros que uso para estudar. O conteúdo é dos autores e segue a licença de cada repositório; aqui ficam só o link e uma descrição minha.",
+    license: "licença",
+    back: "Voltar para textos",
+    contactText: "Quer conversar sobre um texto ou sobre uma vaga?",
+  },
 };
 
 const en: typeof pt = {
@@ -112,6 +128,22 @@ const en: typeof pt = {
   stackNames: ["Front end and mobile", "Back end and APIs", "Data and messaging", "Cloud and DevOps", "AI"],
   study: ["Systems Analysis and Development, UniGrande (expected: Jul 2028)", "Microsoft Certified: Azure AI Fundamentals (Nov 2026)", "Prompt Engineering (Nov 2026)", "Scrum Foundation Professional Certificate (Jul 2020)"],
   contactText: "Hiring for a full stack role?",
+  learn: {
+    title: "Isaac Henrique · Learning AI and software engineering",
+    description: "Writing and study material by Isaac Henrique, Senior Software Engineer, on applied AI, LLMs, agents and software engineering.",
+    nav: { posts: "writing", resources: "material", career: "career", contact: "contact" },
+    lead: "Learning",
+    intro: "Writing and study material on applied AI, LLMs, agents and software engineering. I write down what I am learning and keep the sources I use in one place.",
+    careerLink: "See my professional background",
+    posts: "Writing",
+    empty: "Nothing published yet. The first post is on its way; meanwhile, the study material below is what I am using.",
+    draft: "draft",
+    resources: "Study material",
+    resourcesNote: "Public third-party repositories I study from. The content belongs to its authors under each repository's license; this page only links to them with my own short description.",
+    license: "license",
+    back: "Back to writing",
+    contactText: "Want to talk about a post or a role?",
+  },
 };
 
 export const stack = [

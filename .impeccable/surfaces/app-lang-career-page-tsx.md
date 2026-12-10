@@ -1,12 +1,12 @@
 ---
 version: 1
-slug: "app-lang-page-tsx"
-primary_target: "app/[lang]/page.tsx"
+slug: "app-lang-career-page-tsx"
+primary_target: "app/[lang]/career/page.tsx"
 related_targets: []
 ---
 
-# Home (/pt, /en)
-Mode: persuade. Audience: recruiters. Action: contact by email or LinkedIn.
+# Career (/pt/career, /en/career)
+Mode: persuade. Audience: recruiters. Action: contact by email or LinkedIn. Moved from /[lang] to /[lang]/career in dec/2026; the home is now the learning section.
 Constraints: facts only from the CV; phone only as the WhatsApp link; no writing section yet; Meu Emissor described lean.
 
 ## Direction contract

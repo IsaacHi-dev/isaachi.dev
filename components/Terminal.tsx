@@ -58,7 +58,7 @@ export default function Terminal({ lang }: { lang: Lang }) {
     setCursor(history.length + 1);
     setValue("");
     if (result.type === "clear") return setLines([]);
-    if (result.type === "lang") return window.location.assign(`/${result.lang}`);
+    if (result.type === "lang") return window.location.assign(`/${result.lang}/career`);
     if (result.type === "goto") window.location.hash = result.hash;
     setLines((l) => [...l, { cmd, result }]);
   }
