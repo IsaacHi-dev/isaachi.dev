@@ -10,6 +10,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const t = content[lang];
   const l = t.learn;
   const posts = getPosts(lang);
+  const slugs = new Set(posts.map((p) => p.slug));
   return (
     <>
       <Bar
@@ -63,6 +64,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   <External href={r.url}>{r.title}</External> <span>@ {r.owner}</span>
                 </h3>
                 <p>{r.text[lang]}</p>
+                {slugs.has(`guia-${r.id}`) && (
+                  <p>
+                    <Link href={`/${lang}/posts/guia-${r.id}`}>{l.guide} →</Link>
+                  </p>
+                )}
                 <p className="tags">
                   {r.tags.join(" · ")}
                   {r.license && <span className="dim"> · {l.license} {r.license}</span>}
