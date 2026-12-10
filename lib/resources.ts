@@ -5,6 +5,7 @@ import type { Lang } from "@/lib/content";
  * Only title, a short description in our own words and a link: the content
  * itself stays in the original repository, under its own license.
  * Facts here were checked on each repository page in dec/2026.
+ * A post with slug `guia-<id>` is linked from the resource card as its beginner guide.
  */
 export type Resource = {
   id: string;
