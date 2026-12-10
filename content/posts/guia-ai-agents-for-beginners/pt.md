@@ -13,6 +13,8 @@ Os textos e exemplos são meus. O conteúdo do curso continua no repositório or
 
 ## Antes de começar: o que ninguém te conta
 
+**Quanto custa:** seguir este guia não custa nada. Os exemplos rodam no seu computador com o Ollama. Já os notebooks principais do curso pedem uma assinatura do Azure, e o Microsoft Foundry é pago conforme o uso. Das alternativas que o curso indica, o Foundry Local é gratuito, e o MiniMax é uma API paga.
+
 **A maioria dos problemas não precisa de um agente.** Se você sabe de antemão quais passos o programa deve seguir (buscar o documento, resumir, mandar por e-mail), escreva esses passos no código e chame o LLM só onde precisa. Isso é um *workflow*: é mais barato, mais rápido e mais fácil de testar. Um agente só vale a pena quando os passos dependem do que aparece no caminho e você não consegue prever a sequência.
 
 **Os notebooks principais do curso exigem Azure.** Eles usam o Microsoft Agent Framework conectado a um projeto no Microsoft Foundry, com login pelo Azure CLI. Isso pede uma assinatura do Azure, mesmo que gratuita, além de algumas etapas de permissão. O curso também mostra alternativas compatíveis com a API da OpenAI, como o Foundry Local, que roda no seu computador. Neste guia uso o Ollama, pelo mesmo motivo: dá para aprender sem gastar nada.

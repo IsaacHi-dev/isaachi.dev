@@ -11,6 +11,8 @@ Os textos e exemplos deste guia são meus. O conteúdo do curso continua no repo
 
 ## Antes de começar: o que ninguém te conta
 
+**Quanto custa:** seguir este guia não custa nada. Os exemplos rodam no seu computador com o Ollama. Já os exemplos oficiais do curso pedem uma assinatura do Azure ou créditos na API da OpenAI, e os dois são pagos conforme o uso.
+
 **O curso assume que você vai usar a nuvem da Microsoft.** A maior parte dos exemplos usa Azure OpenAI ou Microsoft Foundry, o que exige uma assinatura do Azure. Também há exemplos para a API da OpenAI, que é paga. Você não precisa de nenhum dos dois para aprender. O próprio curso cita o [Ollama](https://ollama.com) e o Foundry Local como opções para rodar modelos no seu computador, e é isso que uso aqui.
 
 **Um modelo local é pior que um modelo pago.** Um modelo de 3 bilhões de parâmetros rodando no seu notebook erra mais, segue instruções pior e é mais lento. Para aprender, isso é vantagem: você vê os defeitos que os modelos grandes escondem. Quando for construir algo sério, troque o endereço da API e o nome do modelo. O resto do código continua igual.
