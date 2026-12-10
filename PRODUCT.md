@@ -12,11 +12,14 @@ Next.js. Deploy no Railway (configurado em railway.json).
 
 ## Users
 
-Principal: recrutadores avaliando o perfil para uma vaga de desenvolvimento full stack. Precisam julgar a adequação e entrar em contato.
+Desde dez/2026 o site é primeiro de conteúdo:
+
+- Principal: devs e estudantes de IA aplicada e engenharia de software que chegam pelos textos e pelo material de estudo.
+- Secundário: recrutadores avaliando o perfil para uma vaga full stack. Chegam pela página de trajetória (/[lang]/career) ou pelo link na home.
 
 ## Product Purpose
 
-Site pessoal isaachi.dev. Apresenta projetos publicados, experiência profissional e textos para que um recrutador avalie o perfil e faça contato. Sucesso: o recrutador entra em contato.
+Site pessoal isaachi.dev. A home (/[lang]) é a seção de aprendizado: textos de Isaac (posts em Markdown em content/posts) e uma lista curada de repositórios públicos de terceiros para estudo (lib/resources.ts). A antiga landing page virou a página de trajetória (/[lang]/career), sem mudança de conteúdo. Sucesso: o visitante volta para ler; o recrutador continua conseguindo entrar em contato em um clique a partir de qualquer página.
 
 ## Positioning
 
@@ -25,11 +28,14 @@ Engenheiro de Software Sênior, full stack com IA aplicada; experiência desde d
 ## Capabilities and Constraints
 
 - Conteúdo em português e inglês.
-- Seções de conteúdo previstas: projetos, experiência profissional, textos.
+- Seções: aprendizado (home: textos e material de estudo) e trajetória (experiência, projetos, stack, formação, contato).
+- Posts: content/posts/<slug>/pt.md e/ou en.md, com cabeçalho title, description, date (AAAA-MM-DD), tags e draft. Rascunhos (draft: true) só aparecem em `npm run dev`. Um post pode existir em um idioma só.
+- Material de estudo: só título, autor, link, licença e descrição própria em pt/en. Nunca copiar o conteúdo dos repositórios para o site.
+- O contato (WhatsApp) fica no fim da home, de cada post e na trajetória.
 - Contato: WhatsApp (botão principal), e-mail e LinkedIn.
 - Referência visual do usuário: https://cyberleek.co.uk; o visual anterior foi considerado gritante.
 - Projeto TmuxLive (https://tmuxlive.github.io/tmuxlive) incluído a pedido do usuário.
-- Seção de textos fica de fora até existir o primeiro texto.
+- Enquanto não houver texto publicado, a home mostra uma mensagem honesta de "nenhum texto ainda" em vez de posts inventados.
 - Visual definido pelo usuário: dev / cyber / hacking.
 
 ## Brand Commitments
@@ -47,11 +53,11 @@ Fonte principal: CV em PDF enviado pelo usuário (fora do repositório). GitHub:
 - Projetos selecionados: Soren Coder (autoral; antigo JayV Coder; desktop multiagente de IA; Tauri, Rust, Supabase, Stripe, Next.js), Meu Emissor (2026; Isaac foi o engenheiro de todo o desenvolvimento; emissão de certidões jurídicas por CPF/CNPJ; https://meuemissor.com), OneKey (2025; check-in hoteleiro; React Native, AWS).
 - Formação: ADS na UniGrande (conclusão prevista jul/2028); Engenharia de Software, 6 períodos, não concluída.
 - Certificações: Azure AI Fundamentals (nov/2026), Engenharia de Prompts (nov/2026), Scrum Foundation (jul/2020); certificado Google Cloud previsto para dez/2026, ainda não obtido.
-- Ausentes: textos/artigos, imagens e links de demonstração dos projetos. Não inventar métricas nem depoimentos.
+- Ausentes: textos/artigos publicados (o único post no repo é um modelo em rascunho, content/posts/exemplo), imagens e links de demonstração dos projetos. Não inventar métricas nem depoimentos.
 - O README do perfil no GitHub diverge do CV (cargo de arquiteto, CEO de empresas, outros projetos). Em aberto se algo dele entra no site.
 
 ## Product Principles
 
-1. O recrutador vem primeiro: a avaliação do perfil e o contato guiam as decisões.
+1. Conteúdo primeiro, sem esconder o contato: a home serve quem vem aprender; a trajetória e o WhatsApp ficam a um clique em todas as páginas.
 2. Mostrar trabalho e experiência reais; o que faltar fica marcado como pendente.
 3. Português e inglês são equivalentes.

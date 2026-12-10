@@ -119,6 +119,46 @@ dt { color: var(--green); }
 .site-foot { display: flex; justify-content: space-between; gap: 1rem; max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; color: var(--dim); border-top: 1px solid var(--line); }
 .mail { display: inline-block; font-size: clamp(1rem, 2.5vw, 1.3rem); overflow-wrap: anywhere; }
 
+/* Learning home: short lead, then posts and study material. */
+.lead { display: grid; gap: 1rem; padding: 3rem 0 1rem; }
+.kicker { color: var(--cyan); }
+.lead h1 { font-size: clamp(1.9rem, 4.6vw, 3.4rem); }
+.lead .actions { margin-top: 0.25rem; }
+.empty { padding: 1.5rem 1.25rem; color: var(--dim); max-width: 75ch; }
+.posts a { display: grid; gap: 0.3rem; padding: 1.25rem; color: inherit; text-decoration: none; }
+.posts li + li { border-top: 1px solid var(--line); }
+.posts a:hover { background: rgba(130, 235, 120, 0.05); }
+.posts .when { display: flex; flex-wrap: wrap; align-items: center; gap: 1ch; }
+.posts .badge { display: inline-block; margin: 0; }
+.post-title { font: 700 1.1rem/1.35 var(--display), monospace; color: var(--green); }
+.posts a:hover .post-title { text-decoration: underline; }
+.resources li { padding: 1.25rem; border-top: 1px solid var(--line); }
+.resources p { max-width: 75ch; }
+.resources .tags { margin-top: 0.5rem; }
+
+/* Post page. */
+.post { margin-top: 2rem; padding-bottom: 2.5rem; }
+.post .title a { color: var(--green); text-decoration: none; }
+.post .title a:hover { text-decoration: underline; }
+.post header { display: grid; gap: 0.75rem; padding: 2.5rem 1.25rem 1.5rem; max-width: 72ch; margin: 0 auto; }
+.post h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+.prose { max-width: 72ch; margin: 0 auto; padding: 0 1.25rem; display: grid; gap: 1.1rem; }
+.prose h2, .prose h3 { color: var(--green); margin-top: 1rem; }
+.prose h2 { font-size: 1.25rem; }
+.prose ul { list-style: none; }
+.prose ul li { padding-left: 2ch; text-indent: -2ch; }
+.prose ul li::before { content: "+ "; color: var(--green); }
+.prose ol { list-style: decimal; padding-left: 3ch; }
+.prose li + li { margin-top: 0.3rem; }
+.prose code { color: var(--green); font-family: inherit; }
+.prose pre { margin: 0; padding: 1rem 1.25rem; overflow-x: auto; white-space: pre; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line); color: var(--text); }
+.prose pre code { color: inherit; }
+.prose blockquote { padding-left: 1.25rem; border-left: 2px solid var(--cyan); color: var(--dim); }
+.prose img { max-width: 100%; height: auto; }
+.prose table { border-collapse: collapse; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.75rem; text-align: left; }
+.prose hr { border: 0; border-top: 1px solid var(--line); }
+
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; min-height: 0; padding: 1.5rem 0 0; gap: 1rem; }
   .portrait { order: -1; width: 11rem; justify-self: start; }
