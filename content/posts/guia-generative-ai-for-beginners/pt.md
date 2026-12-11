@@ -3,6 +3,8 @@ title: IA generativa do zero, com o curso da Microsoft como mapa
 description: Guia passo a passo para quem nunca chamou um LLM por código. Conceitos, ambiente grátis e quatro exemplos em Python, seguindo o Generative AI for Beginners.
 date: 2026-12-10
 tags: guia, iniciante, LLM, prompts, RAG
+order: 1
+run: python primeiro.py
 ---
 
 Este guia acompanha o repositório [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners), da Microsoft (licença MIT). O curso é bom, mas tem 21 lições, e quem está começando costuma travar em duas coisas: não sabe por onde começar e trava na configuração antes de escrever a primeira linha de código. Aqui eu resolvo as duas coisas: explico os conceitos que você precisa, monto um ambiente que não custa nada e mostro quatro programas pequenos que cobrem o núcleo do curso. Depois indico em que ordem fazer as lições.

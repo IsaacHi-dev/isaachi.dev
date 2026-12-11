@@ -4,6 +4,7 @@ import Bar from "@/components/Bar";
 import CopyEmail from "@/components/CopyEmail";
 import External from "@/components/External";
 import Terminal from "@/components/Terminal";
+import { SiteFoot } from "@/components/Lab";
 import { contact, content, site, stack, whatsapp, type Lang } from "@/lib/content";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -43,13 +44,15 @@ export default async function Career({ params }: Props) {
       <Bar
         lang={lang}
         items={[
-          { href: `/${lang}`, label: t.learn.lead.toLowerCase() },
-          ...(["log", "projects", "stack", "contact"] as const).map((id) => ({ href: `#${id}`, label: t.nav[id] })),
+          { href: `/${lang}/guias`, label: t.lab.nav.guides },
+          { href: `/${lang}#fontes`, label: t.lab.nav.sources },
+          { href: `/${lang}/career`, label: t.lab.nav.career, current: true },
         ]}
         alt={{ pt: "/pt/career", en: "/en/career" }}
+        contact="#contact"
       />
 
-      <main id="top">
+      <main id="top" className="career">
         <div className="hero">
           <section className="intro">
             <h1>Isaac<br />Henrique<span className="cursor" aria-hidden="true">_</span></h1>
@@ -148,10 +151,7 @@ export default async function Career({ params }: Props) {
           </p>
         </section>
       </main>
-      <footer className="site-foot">
-        <span>isaachi.dev</span>
-        <External href={contact.github}>GitHub</External>
-      </footer>
+      <SiteFoot lang={lang} />
     </>
   );
 }

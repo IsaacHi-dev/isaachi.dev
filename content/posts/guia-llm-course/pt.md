@@ -3,6 +3,8 @@ title: Como um LLM funciona por dentro, com o LLM Course como mapa
 description: Guia para iniciantes do LLM Course de Maxime Labonne. Como ler o roteiro, por onde começar, e três exemplos que mostram tokens, temperatura e quantização funcionando.
 date: 2026-12-10
 tags: guia, iniciante, LLM, quantização, fine-tuning
+order: 2
+run: python amostragem.py
 ---
 
 Este guia acompanha o repositório [LLM Course](https://github.com/mlabonne/llm-course), de Maxime Labonne (licença Apache 2.0). Se você já usou um LLM pela API e quer entender o que acontece dentro dele, este é um dos melhores mapas gratuitos que existem. O problema é que ele é um mapa, não uma aula. Aqui eu explico como usar esse mapa sem se perder e mostro três exemplos pequenos que deixam os conceitos centrais concretos.
@@ -81,6 +83,8 @@ temperatura 0.2: quente 92%, frio 0%, pronto 8%, forte 1%, azul 0%
 temperatura 1.0: quente 45%, frio 10%, pronto 27%, forte 17%, azul 1%
 temperatura 2.0: quente 33%, frio 16%, pronto 26%, forte 20%, azul 5%
 ```
+
+<!-- demo:temperatura -->
 
 O que isso mostra:
 
