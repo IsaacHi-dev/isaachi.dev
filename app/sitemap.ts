@@ -6,7 +6,7 @@ const hreflang = { pt: "pt-BR", en: "en" } as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [];
-  for (const path of ["", "/career"])
+  for (const path of ["", "/guias", "/career"])
     for (const lang of langs)
       pages.push({
         url: `${site}/${lang}${path}`,

@@ -3,6 +3,8 @@ title: Machine learning do zero ao deploy, com o ML Zoomcamp como mapa
 description: Guia para iniciantes do Machine Learning Zoomcamp. O que é treinar um modelo, a armadilha da acurácia e como colocar um modelo atrás de uma API, com exemplos que rodam no seu computador.
 date: 2026-12-10
 tags: guia, iniciante, machine learning, scikit-learn, deploy
+order: 4
+run: python treinar.py
 ---
 
 Este guia acompanha o repositório [Machine Learning Zoomcamp](https://github.com/DataTalksClub/machine-learning-zoomcamp), do DataTalks.Club. É um curso gratuito e prático de engenharia de machine learning: você sai de uma planilha de dados e termina com um modelo rodando atrás de uma API. Não é um curso de LLM, e isso é uma vantagem. Quem entende validação, métricas e deploy de um modelo clássico avalia LLMs com muito mais critério.

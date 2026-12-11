@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Martian_Mono, Red_Hat_Mono } from "next/font/google";
+import { Geist_Mono, Inter, Inter_Tight } from "next/font/google";
 import { notFound } from "next/navigation";
 import { content, langs, site, type Lang } from "@/lib/content";
 import "../globals.css";
 
-const display = Martian_Mono({ subsets: ["latin"], variable: "--display", axes: ["wdth"] });
-const body = Red_Hat_Mono({ subsets: ["latin"], variable: "--body" });
+const display = Inter_Tight({ subsets: ["latin"], variable: "--display", weight: ["600", "700", "800"] });
+const body = Inter({ subsets: ["latin"], variable: "--body" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--mono" });
 
 type Props = { params: Promise<{ lang: string }> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => langs.map((lang) => ({ lang }));
-export const viewport: Viewport = { themeColor: "#020705", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#070908", colorScheme: "dark" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
@@ -43,7 +44,7 @@ export default async function Layout({ children, params }: Props & { children: R
   const t = content[(await params).lang as Lang];
   if (!t) notFound();
   return (
-    <html lang={t.htmlLang} className={`${display.variable} ${body.variable}`}>
+    <html lang={t.htmlLang} className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

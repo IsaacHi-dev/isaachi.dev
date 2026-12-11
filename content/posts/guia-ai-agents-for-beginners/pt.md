@@ -3,6 +3,8 @@ title: Agentes de IA sem mistério, com o curso da Microsoft como mapa
 description: O que é um agente, quando você não precisa de um e como escrever o seu em cerca de 60 linhas de Python. Guia para o AI Agents for Beginners.
 date: 2026-12-10
 tags: guia, iniciante, agentes, tool use
+order: 3
+run: python agente.py
 ---
 
 Este guia acompanha o repositório [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners), da Microsoft (licença MIT), com 18 lições sobre agentes de IA. A proposta aqui é diferente da do curso: antes de usar qualquer framework, você vai escrever um agente à mão, em Python puro, para entender o que um framework faz por você. Depois indico a ordem das lições.

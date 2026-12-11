@@ -1,97 +1,102 @@
 import Link from "next/link";
 import Bar from "@/components/Bar";
 import External from "@/components/External";
-import { contact, content, whatsapp, type Lang } from "@/lib/content";
-import { formatDate, getPosts } from "@/lib/posts";
+import { About, GuideCard, SiteFoot, Tokens } from "@/components/Lab";
+import TemperatureDemo from "@/components/TemperatureDemo";
+import { content, fill, type Lang } from "@/lib/content";
+import { getPosts, number } from "@/lib/posts";
 import { resources } from "@/lib/resources";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang;
   const t = content[lang];
-  const l = t.learn;
+  const l = t.lab;
   const posts = getPosts(lang);
-  const slugs = new Set(posts.map((p) => p.slug));
+  // Guides exist in Portuguese first; the English home points to them until they are translated.
+  const guides = posts.length > 0 ? posts : getPosts("pt");
+  const guideLang: Lang = posts.length > 0 ? lang : "pt";
+  const first = guides[0];
+  const llm = getPosts("pt").find((p) => p.slug === "guia-llm-course");
+  const llmNumber = llm ? number(llm) : undefined;
+  const slugs = new Set(getPosts("pt").map((p) => p.slug));
   return (
     <>
-      <Bar
-        lang={lang}
-        items={[
-          { href: "#posts", label: l.nav.posts },
-          { href: "#material", label: l.nav.resources },
-          { href: `/${lang}/career`, label: l.nav.career },
-          { href: "#contact", label: l.nav.contact },
-        ]}
-        alt={{ pt: "/pt", en: "/en" }}
-      />
+      <Bar lang={lang} alt={{ pt: "/pt", en: "/en" }} />
 
       <main id="top">
-        <section className="lead">
-          <p className="kicker">~/{l.lead.toLowerCase()}</p>
-          <h1>Isaac Henrique<span className="cursor" aria-hidden="true">_</span></h1>
-          <p className="summary">{l.intro}</p>
-          <p className="actions">
-            <Link className="btn" href={`/${lang}/career`}>{l.careerLink}</Link>
-          </p>
+        <section className="hero glow">
+          <div className="wrap hero-in">
+            <div className="hero-copy">
+              {guides.length > 0 && <p className="badge-pill"><span className="dot" aria-hidden="true" />{fill(l.badge, { n: guides.length })}</p>}
+              <h1 className="grad">{l.h1}</h1>
+              <p className="lede">{l.sub}</p>
+              <p className="actions">
+                {first && <Link className="btn primary" href={`/${guideLang}/posts/${first.slug}`}>{fill(l.start, { n: number(first) ?? "01" })}</Link>}
+                <a className="btn" href="#fontes">{l.seeSources}</a>
+              </p>
+            </div>
+            <div className="hero-demo">
+              <TemperatureDemo lang={lang} title={llmNumber ? fill(l.demoTitle, { n: llmNumber }) : undefined} sub={l.demoSub} />
+            </div>
+          </div>
         </section>
 
-        <section className="pane" id="posts">
-          <h2 className="title">{l.posts} <span className="dim">{posts.length}</span></h2>
-          {posts.length === 0 ? (
-            <p className="empty">{l.empty}</p>
-          ) : (
-            <ol className="posts">
-              {posts.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/${lang}/posts/${p.slug}`}>
-                    <span className="when"><time dateTime={p.date}>{formatDate(p.date, lang)}</time>{p.draft && <strong className="badge">{l.draft}</strong>}</span>
-                    <span className="post-title">{p.title}</span>
-                    <span className="dim">{p.description}</span>
-                    {p.tags.length > 0 && <span className="tags">{p.tags.join(" · ")}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ol>
+        <section className="wrap section" id="guias" aria-labelledby="exp-title">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">{l.expLabel}</p>
+              <h2 id="exp-title">{l.expTitle}</h2>
+              <p className="section-text">{l.expText}</p>
+            </div>
+            <Link className="more" href={`/${lang}/guias`}>{l.allGuides}</Link>
+          </div>
+          {posts.length === 0 && l.empty && (
+            <p className="notice">
+              {l.empty} {l.emptyLink && <Link href="/pt">{l.emptyLink}</Link>}
+            </p>
           )}
+          <div className="cards" lang={guideLang === lang ? undefined : "pt-BR"}>
+            {guides.map((p) => <GuideCard key={p.slug} post={p} lang={guideLang} />)}
+          </div>
         </section>
 
-        <section className="pane" id="material">
-          <h2 className="title">{l.resources} <span className="dim">{resources.length}</span></h2>
-          <p className="dim foot">{l.resourcesNote}</p>
-          <ul className="resources">
+        <section className="wrap section" aria-labelledby="lab-title">
+          <div className="lab">
+            <div className="lab-copy">
+              <p className="eyebrow">{l.labLabel}</p>
+              <h2 id="lab-title">{l.labTitle}</h2>
+              <p className="section-text">{l.labText}</p>
+            </div>
+            <Tokens lang={lang} guide={llmNumber} />
+          </div>
+        </section>
+
+        <section className="wrap section" id="fontes" aria-labelledby="src-title">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">{l.sourcesLabel} · {resources.length}</p>
+              <h2 id="src-title">{l.sourcesTitle}</h2>
+              <p className="section-text">{t.learn.resourcesNote}</p>
+            </div>
+          </div>
+          <ul className="sources">
             {resources.map((r) => (
-              <li key={r.id}>
-                <h3>
-                  <External href={r.url}>{r.title}</External> <span>@ {r.owner}</span>
-                </h3>
-                <p>{r.text[lang]}</p>
-                {slugs.has(`guia-${r.id}`) && (
-                  <p>
-                    <Link href={`/${lang}/posts/guia-${r.id}`}>{l.guide} →</Link>
-                  </p>
-                )}
-                <p className="tags">
-                  {r.tags.join(" · ")}
-                  {r.license && <span className="dim"> · {l.license} {r.license}</span>}
-                </p>
+              <li key={r.id} className="card source">
+                <span className="meta">{r.owner}{r.license && <> · {r.license}</>}</span>
+                <h3><External href={r.url}>{r.title}</External></h3>
+                <p className="card-text">{r.text[lang]}</p>
+                <span className="source-foot">
+                  <span className="meta">{r.tags.slice(0, 3).join(" · ")}</span>
+                  {slugs.has(`guia-${r.id}`) && <Link href={`/pt/posts/guia-${r.id}`} hrefLang="pt-BR">{l.readGuide}</Link>}
+                </span>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="pane contact" id="contact">
-          <h2 className="title">{t.h.contact}</h2>
-          <p className="big">{l.contactText}</p>
-          <p className="actions">
-            <External className="btn primary" href={whatsapp(lang)}>{t.cta}</External>
-            <a className="btn" href={`mailto:${contact.email}`}>{t.email}</a>
-            <External className="btn" href={contact.linkedin}>LinkedIn</External>
-          </p>
-        </section>
+        <About lang={lang} />
       </main>
-      <footer className="site-foot">
-        <span>isaachi.dev</span>
-        <External href={contact.github}>GitHub</External>
-      </footer>
+      <SiteFoot lang={lang} />
     </>
   );
 }
