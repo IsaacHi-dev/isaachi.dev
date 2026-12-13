@@ -42,7 +42,7 @@ function parse(slug: string, lang: Lang, raw: string): Post {
     if (!meta[key]) throw new Error(`content/posts/${slug}/${lang}.md: "${key}" missing in front matter`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`content/posts/${slug}/${lang}.md: date must be YYYY-MM-DD`);
   if (meta.order && !/^\d+$/.test(meta.order)) throw new Error(`content/posts/${slug}/${lang}.md: order must be a whole number`);
-  const words = match[2].replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
+  const words = match[2].replace(/```[\s\S]*?```|<!--[\s\S]*?-->/g, " ").split(/\s+/).filter(Boolean).length;
   return {
     slug,
     lang,
@@ -92,7 +92,9 @@ const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").rep
 export type Block =
   | { type: "html"; html: string }
   | { type: "demo"; name: string }
-  | { type: "video"; id: string; title: string };
+  | { type: "video"; id: string; title: string }
+  /** `<!-- lacuna: ... -->`: a spot only the author can fill. Shown in development, hidden in production builds. */
+  | { type: "gap"; text: string };
 export type Rendered = { blocks: Block[]; toc: { id: string; text: string }[] };
 
 /**
@@ -125,7 +127,7 @@ export async function render(post: Post): Promise<Rendered> {
     },
   });
   const blocks: Block[] = [];
-  const parts = post.body.split(/^<!--\s*(demo:[\w-]+|video:[^>]+?)\s*-->\s*$/m);
+  const parts = post.body.split(/^<!--\s*(demo:[\w-]+|video:[^>]+?|lacuna:[^>]+?)\s*-->\s*$/m);
   parts.forEach((part, i) => {
     if (i % 2 === 0) {
       if (part.trim()) blocks.push({ type: "html", html: md.parse(part, { async: false }) });
@@ -133,6 +135,7 @@ export async function render(post: Post): Promise<Rendered> {
     }
     const [kind, value] = [part.slice(0, part.indexOf(":")), part.slice(part.indexOf(":") + 1)];
     if (kind === "demo") blocks.push({ type: "demo", name: value });
+    else if (kind === "lacuna") blocks.push({ type: "gap", text: value.trim() });
     else {
       const [id, title = ""] = value.split("|").map((s) => s.trim());
       if (!/^[\w-]{6,20}$/.test(id)) throw new Error(`content/posts/${post.slug}/${post.lang}.md: invalid video id "${id}"`);

@@ -6,7 +6,7 @@ import CodeCopy from "@/components/CodeCopy";
 import CopyButton from "@/components/CopyButton";
 import External from "@/components/External";
 import { About, SiteFoot, sourceOf } from "@/components/Lab";
-import TemperatureDemo from "@/components/TemperatureDemo";
+import { Lab } from "@/components/labs/Labs";
 import Video from "@/components/Video";
 import { content, langs, site, type Lang } from "@/lib/content";
 import { formatDate, getPost, getPosts, number, render } from "@/lib/posts";
@@ -37,6 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: post.draft ? { index: false, follow: false } : undefined,
   };
 }
+
+/** `<!-- lacuna -->` notes show while writing (next dev) and never on the live site. */
+const showGaps = process.env.NODE_ENV !== "production";
 
 export default async function PostPage({ params }: Props) {
   const { lang: raw, slug } = await params;
@@ -89,7 +92,8 @@ export default async function PostPage({ params }: Props) {
             <div className="prose">
               {blocks.map((b, i) =>
                 b.type === "html" ? <div key={i} className="prose-part" dangerouslySetInnerHTML={{ __html: b.html }} />
-                : b.type === "demo" ? (b.name === "temperatura" ? <TemperatureDemo key={i} lang={lang} /> : null)
+                : b.type === "demo" ? <Lab key={i} name={b.name} lang={lang} where={`content/posts/${slug}/${lang}.md`} />
+                : b.type === "gap" ? (showGaps ? <aside key={i} className="gap"><strong>Lacuna para o Isaac</strong> {b.text}</aside> : null)
                 : <Video key={i} lang={lang} id={b.id} title={b.title} />,
               )}
               {post.tags.length > 0 && (
