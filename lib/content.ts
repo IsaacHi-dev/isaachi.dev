@@ -123,7 +123,7 @@ const pt = {
     play: "Reproduzir vídeo",
     videoNote: "O player do YouTube só carrega quando você clica.",
     demo: {
-      label: "demo interativa",
+      label: "laboratório",
       title: "Experimente: mude a temperatura",
       sub: "É o mesmo cálculo do código acima, rodando no seu navegador. Frase: \"O café está ...\"",
       slider: "Temperatura",
@@ -245,7 +245,7 @@ const en: typeof pt = {
     play: "Play video",
     videoNote: "The YouTube player only loads when you click.",
     demo: {
-      label: "interactive demo",
+      label: "lab",
       title: "Try it: change the temperature",
       sub: "The same calculation as the code above, running in your browser. Sentence: \"O café está ...\" (the coffee is ...)",
       slider: "Temperature",

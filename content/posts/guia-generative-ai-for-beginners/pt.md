@@ -1,52 +1,49 @@
 ---
 title: IA generativa do zero, com o curso da Microsoft como mapa
-description: Guia passo a passo para quem nunca chamou um LLM por código. Conceitos, ambiente grátis e quatro exemplos em Python, seguindo o Generative AI for Beginners.
+description: Quatro programas curtos em Python, rodando de graça no seu computador, que cobrem o miolo do Generative AI for Beginners. E a ordem em que eu faria as 21 lições.
 date: 2026-12-10
 tags: guia, iniciante, LLM, prompts, RAG
 order: 1
 run: python primeiro.py
 ---
 
-Este guia acompanha o repositório [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners), da Microsoft (licença MIT). O curso é bom, mas tem 21 lições, e quem está começando costuma travar em duas coisas: não sabe por onde começar e trava na configuração antes de escrever a primeira linha de código. Aqui eu resolvo as duas coisas: explico os conceitos que você precisa, monto um ambiente que não custa nada e mostro quatro programas pequenos que cobrem o núcleo do curso. Depois indico em que ordem fazer as lições.
+Chamar um LLM por código leva umas dez linhas. Quem está começando costuma travar antes disso: na conta do Azure que o curso pede, na chave de API que ainda não tem, ou na dúvida sobre qual das 21 lições abrir primeiro.
 
-Os textos e exemplos deste guia são meus. O conteúdo do curso continua no repositório original. Conferi o repositório em dezembro de 2026; se algo mudou depois disso, vale o que está lá.
+Este guia anda ao lado do [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners), da Microsoft (licença MIT). Em vez da nuvem, uso o Ollama, que roda no seu computador e não cobra nada. São quatro programas pequenos, e cada um cobre uma ou duas lições do curso. No fim eu digo em que ordem faria o resto.
 
-## Antes de começar: o que ninguém te conta
+<!-- lacuna: Uma ou duas frases suas: por que você montou este guia, ou onde você mesmo travou na primeira vez que chamou um LLM por código. -->
 
-**Quanto custa:** seguir este guia não custa nada. Os exemplos rodam no seu computador com o Ollama. Já os exemplos oficiais do curso pedem uma assinatura do Azure ou créditos na API da OpenAI, e os dois são pagos conforme o uso.
+## Você não precisa da nuvem da Microsoft
 
-**O curso assume que você vai usar a nuvem da Microsoft.** A maior parte dos exemplos usa Azure OpenAI ou Microsoft Foundry, o que exige uma assinatura do Azure. Também há exemplos para a API da OpenAI, que é paga. Você não precisa de nenhum dos dois para aprender. O próprio curso cita o [Ollama](https://ollama.com) e o Foundry Local como opções para rodar modelos no seu computador, e é isso que uso aqui.
+Quase todos os exemplos oficiais usam Azure OpenAI ou Microsoft Foundry, que pedem uma assinatura do Azure. Os demais usam a API da OpenAI. Os dois cobram por uso. O próprio curso cita o [Ollama](https://ollama.com) e o Foundry Local como opções para rodar modelos na sua máquina, e é o primeiro que uso aqui.
 
-**Um modelo local é pior que um modelo pago.** Um modelo de 3 bilhões de parâmetros rodando no seu notebook erra mais, segue instruções pior e é mais lento. Para aprender, isso é vantagem: você vê os defeitos que os modelos grandes escondem. Quando for construir algo sério, troque o endereço da API e o nome do modelo. O resto do código continua igual.
+Tem um preço. Um modelo de 3 bilhões de parâmetros rodando no notebook erra mais, obedece pior e responde mais devagar que um modelo pago. Para estudar, eu acho isso bom, porque os defeitos ficam à vista em vez de escondidos. Quando for construir algo de verdade, você troca o endereço da API e o nome do modelo, e o resto do código continua igual.
 
-**Você precisa saber o básico de Python.** Variáveis, listas, funções e `pip install`. Se ainda não sabe, faça isso primeiro. O curso indica um material introdutório no README.
+Do seu lado, basta Python básico: variáveis, listas, funções e `pip install`.
 
-## Os conceitos, em linguagem simples
+<details>
+<summary>Sete termos que aparecem em toda lição</summary>
 
-**LLM (modelo de linguagem grande).** Um programa treinado em muito texto para prever a próxima palavra. Tudo o que ele faz, inclusive "responder perguntas", é continuar um texto da forma mais provável. Por isso ele pode inventar com toda a confiança: o texto inventado também parece provável.
+- **LLM:** um programa treinado em muito texto para prever a próxima palavra. Até "responder uma pergunta" é continuar um texto da forma mais provável. Por isso ele inventa com confiança: o texto inventado também parece provável.
+- **Token:** a unidade que o modelo lê e escreve. "Paralelepípedo" pode virar vários. Preço, velocidade e limite de tamanho são contados em tokens.
+- **Janela de contexto:** quantos tokens o modelo considera de uma vez, somando o que você mandou e o que ele responde.
+- **Prompt:** o texto que você manda. Em APIs de chat, é uma lista de mensagens com papéis: `system` (regras), `user` (a pessoa) e `assistant` (o que o modelo já disse).
+- **Temperatura:** o quanto a resposta varia. Perto de 0, sai quase sempre igual. Mais alto, sai mais variada.
+- **Embedding:** uma lista de números que representa o sentido de um texto. Textos parecidos geram listas parecidas.
+- **RAG:** buscar nos seus documentos os trechos relevantes e colocá-los no prompt antes de perguntar.
 
-**Token.** A unidade que o modelo lê e escreve. Não é uma palavra: "paralelepípedo" pode virar vários tokens. Preço, velocidade e limite de tamanho são contados em tokens.
+</details>
 
-**Janela de contexto.** Quantos tokens o modelo consegue considerar de uma vez, somando o que você mandou e o que ele responde. O modelo não lembra de nada entre uma chamada e outra; a "memória" de um chat é o programa reenviando o histórico a cada mensagem.
+## 1. O ambiente
 
-**Prompt.** O texto que você manda. Em APIs de chat, ele é uma lista de mensagens com papéis: `system` (regras e personalidade), `user` (o que a pessoa disse) e `assistant` (o que o modelo já respondeu).
-
-**Temperatura.** Controla o quanto a resposta varia. Perto de 0, ela sai quase sempre igual, o que é bom para classificar e extrair dados. Valores mais altos dão respostas mais variadas, o que serve para ideias e textos criativos.
-
-**Embedding.** Uma lista de números que representa o significado de um texto. Textos com sentidos parecidos geram listas parecidas. É assim que se faz busca por significado em vez de busca por palavra exata.
-
-**RAG (geração aumentada por recuperação).** Antes de perguntar ao modelo, você busca nos seus documentos os trechos relevantes e coloca esses trechos no prompt. O modelo responde com base neles. É a técnica mais usada para fazer um LLM falar sobre dados que ele nunca viu.
-
-## Passo 1: monte o ambiente (grátis)
-
-1. Instale o [Ollama](https://ollama.com/download) e baixe dois modelos: um para conversar e um para gerar embeddings.
+Instale o [Ollama](https://ollama.com/download) e baixe um modelo para conversar e outro para gerar embeddings:
 
 ```bash
 ollama pull llama3.2
 ollama pull nomic-embed-text
 ```
 
-2. Crie uma pasta para o projeto, um ambiente virtual e instale o SDK da OpenAI. Ele funciona com o Ollama porque o Ollama imita a API da OpenAI.
+Depois, uma pasta com ambiente virtual e o SDK da OpenAI. Ele funciona com o Ollama porque o Ollama imita a API da OpenAI:
 
 ```bash
 mkdir estudo-ia && cd estudo-ia
@@ -55,11 +52,11 @@ source .venv/bin/activate      # no Windows: .venv\Scripts\activate
 pip install openai
 ```
 
-3. Confira se o Ollama está rodando: `ollama list` deve mostrar os dois modelos.
+Se `ollama list` mostrar os dois modelos, está pronto.
 
-## Passo 2: a primeira chamada
+## 2. A primeira chamada
 
-Corresponde às lições 01 e 06 do curso. Salve como `primeiro.py`:
+Lições 01 e 06. Salve como `primeiro.py`:
 
 ```python
 from openai import OpenAI
@@ -77,13 +74,13 @@ resposta = client.chat.completions.create(
 print(resposta.choices[0].message.content)
 ```
 
-Rode com `python primeiro.py`. Depois rode de novo com `temperature=1.2` algumas vezes e compare as respostas. Esse é o jeito mais rápido de entender o que a temperatura faz.
+Rode com `python primeiro.py`. Agora mude para `temperature=1.2` e rode umas cinco vezes seguidas. Ver a mesma pergunta virar cinco respostas diferentes explica temperatura melhor que qualquer definição. Se quiser ver a conta por trás, o [guia 02](/pt/posts/guia-llm-course) tem um laboratório onde você arrasta a temperatura e acompanha as probabilidades.
 
-Para usar a OpenAI de verdade depois, troque só a criação do cliente por `OpenAI()` (ele lê a variável `OPENAI_API_KEY`) e o `model` por um modelo da OpenAI.
+Para usar a OpenAI de verdade mais tarde, troque a criação do cliente por `OpenAI()`, que lê a variável `OPENAI_API_KEY`, e o `model` por um modelo da OpenAI.
 
-## Passo 3: escrevendo prompts que funcionam
+## 3. Um classificador que não confia no modelo
 
-Corresponde às lições 04 e 05. A diferença entre um prompt ruim e um bom quase nunca é uma palavra mágica. É ser específico: dizer qual é a tarefa, qual formato você quer na resposta e dar exemplos. Dar exemplos no prompt tem nome: *few-shot*.
+Lições 04 e 05. Prompt bom quase nunca depende de palavra mágica. Depende de dizer qual é a tarefa, que formato você espera e dar exemplos. Exemplos dentro do prompt têm nome: *few-shot*.
 
 ```python
 from openai import OpenAI
@@ -113,15 +110,17 @@ for msg in ["Paguei e ainda não recebi o código de rastreio", "Qual o prazo de
     print(msg, "->", classificar(msg))
 ```
 
-Três coisas para observar:
+A temperatura está em 0 porque classificar não pede criatividade. A lista fechada de respostas existe porque, sem ela, o modelo escreve "Isso parece uma reclamação do cliente sobre..." e o seu código não tem o que comparar.
 
-- `temperature=0`, porque classificar não é tarefa criativa.
-- A lista fechada de respostas. Sem ela, o modelo responde "Isso parece uma reclamação do cliente sobre...", e seu código não consegue usar o resultado.
-- Mesmo assim, um modelo pequeno às vezes foge do formato. Em código de verdade, confira se a resposta é uma das três palavras e trate o caso em que não é. **Nunca confie que o modelo obedeceu.**
+Mesmo assim, um modelo pequeno às vezes foge do formato. Em código de verdade, confira se a resposta é uma das três palavras e decida o que fazer quando não for. Trate toda saída de LLM como entrada de usuário: pode vir qualquer coisa.
 
-## Passo 4: um chat com memória
+<!-- lacuna: Um caso real seu em que o modelo fugiu do formato pedido: o que ele respondeu e como você tratou no código. -->
 
-Corresponde à lição 07. Como o modelo não lembra de nada, quem guarda a conversa é o seu programa:
+Para praticar: crie a categoria `elogio_com_ressalva`, escreva 10 mensagens de teste e conte os acertos com e sem os exemplos no prompt.
+
+## 4. Um chat com memória
+
+Lição 07. O modelo não lembra de nada entre uma chamada e outra. Quem lembra é o seu programa:
 
 ```python
 from openai import OpenAI
@@ -141,11 +140,15 @@ while True:
     print("tutor>", texto)
 ```
 
-Repare que `historico` cresce a cada mensagem e vai inteiro em toda chamada. Numa conversa longa, ele estoura a janela de contexto e cada chamada fica mais cara e mais lenta. Apps reais resolvem isso cortando mensagens antigas ou resumindo a conversa. Esse é um bom exercício para fazer depois.
+`historico` cresce a cada mensagem e vai inteiro em toda chamada. Numa conversa curta, ninguém percebe. Numa longa, a conta muda. Mexa abaixo:
 
-## Passo 5: busca por significado e RAG
+<!-- demo:memoria -->
 
-Corresponde às lições 08 e 15. Este é o exemplo mais importante do guia, porque é o padrão que mais aparece em produto real. Ele faz três coisas: transforma documentos em vetores, encontra os mais parecidos com a pergunta e manda só esses para o modelo.
+A saída mais simples é a do botão do laboratório: manter a mensagem `system` e só as últimas mensagens. Implemente isso no código acima com as 6 últimas. Apps maiores resumem a conversa antiga em vez de cortar.
+
+## 5. Busca por significado e RAG
+
+Lições 08 e 15. Se for fazer uma lição só com atenção total, faça a 15. É o padrão que mais aparece em produto: transformar documentos em vetores, achar os mais parecidos com a pergunta e mandar só esses para o modelo.
 
 ```python
 import math
@@ -194,41 +197,31 @@ def responder(pergunta: str) -> str:
 print(responder("Tenho quanto tempo para trocar um produto?"))
 ```
 
-Repare que "trocar um produto" e "Trocas podem ser pedidas" não usam as mesmas palavras, e a busca encontra mesmo assim. É isso que os embeddings resolvem.
+A pergunta diz "trocar um produto" e o documento diz "Trocas podem ser pedidas". Uma busca por palavra exata não liga as duas frases. A busca por embedding liga, porque compara sentido.
 
-O que este exemplo simplifica, e o curso explica melhor:
+Agora pergunte "Vocês aceitam boleto?", que não está em nenhum documento. Se o modelo inventar uma resposta, mexa no prompt até ele admitir que não sabe. É o teste mais útil que você pode fazer num RAG.
 
-- **Banco vetorial.** Comparar a pergunta com cada documento, um por um, funciona com quatro frases. Com um milhão de trechos, não. Bancos vetoriais (como pgvector, Qdrant ou Azure AI Search) fazem essa busca de forma eficiente.
-- **Divisão em trechos (*chunking*).** Documentos longos precisam ser cortados em pedaços antes de virar vetor. O tamanho do pedaço muda muito a qualidade da resposta.
-- **Avaliação.** Para saber se o RAG funciona, você precisa de perguntas de teste com respostas conhecidas. Olhar duas respostas e achar que "parece bom" não é avaliação.
+Com quatro frases, comparar a pergunta com cada documento é instantâneo. Com um milhão de trechos, você precisa de um banco vetorial, como pgvector, Qdrant ou Azure AI Search. Documentos longos precisam ser cortados em pedaços antes de virar vetor (*chunking*), e o tamanho do pedaço muda a resposta mais do que parece. E para saber se o seu RAG funciona, você precisa de perguntas de teste com resposta conhecida. Ler duas respostas e achar que ficou bom não é medir.
 
-## A ordem das 21 lições
+<!-- lacuna: Onde você usou ou viu RAG em um projeto real, e qual foi o primeiro problema que apareceu. -->
 
-O README diz que dá para começar por qualquer lição. Para quem está começando, eu não faria assim. Esta é a ordem que recomendo:
+## A ordem em que eu faria as 21 lições
 
-1. **Base (faça todas):** 00 (configuração, só para entender o que existe), 01, 02, 04, 05.
-2. **Construção (o coração do curso):** 06, 07, 08, 11 (chamada de funções) e 15 (RAG). Os passos 2 a 5 deste guia são uma versão compacta delas.
-3. **Para não fazer besteira:** 03 (uso responsável) e 13 (segurança). Leia antes de colocar qualquer coisa no ar. Injeção de prompt é um problema real, não teoria.
-4. **Quando for para produção:** 12 (UX) e 14 (ciclo de vida e LLMOps).
-5. **Depois, conforme o interesse:** 09 (imagens), 16 (modelos abertos e Hugging Face), 17 (agentes), 18 (fine-tuning), 19 (modelos pequenos).
-6. **Opcional:** 10 (low-code), 20 e 21 (famílias de modelos Mistral e Meta). São mais tour por produto do que fundamento.
+O README diz que dá para começar por qualquer uma. Para quem está chegando agora, eu não faria isso:
 
-A lição 17 tem configuração própria: Python 3.11 ou mais novo e um projeto no Microsoft Foundry com login no Azure. Se o seu interesse é agentes, o curso irmão [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) é mais completo, e eu também escrevi [um guia para ele](/pt/posts/guia-ai-agents-for-beginners).
+1. **Base:** 00 (configuração, só para saber o que existe), 01, 02, 04 e 05.
+2. **Construção:** 06, 07, 08, 11 (chamada de funções) e 15 (RAG). Os passos 2 a 5 deste guia são uma versão compacta delas.
+3. **Antes de pôr no ar:** 03 (uso responsável) e 13 (segurança). Injeção de prompt acontece em produção, com gente de verdade tentando.
+4. **Produção:** 12 (UX) e 14 (ciclo de vida e LLMOps).
+5. **Conforme o interesse:** 09 (imagens), 16 (modelos abertos e Hugging Face), 17 (agentes), 18 (fine-tuning) e 19 (modelos pequenos).
+6. **Opcional:** 10 (low-code), 20 e 21 (famílias Mistral e Meta). São mais apresentação de produto que fundamento.
 
-## Erros comuns de quem está começando
+A lição 17 tem configuração própria: Python 3.11 ou mais novo e um projeto no Microsoft Foundry com login no Azure. Se agentes são o seu interesse, o curso irmão [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) vai mais fundo, e tem [um guia meu para ele](/pt/posts/guia-ai-agents-for-beginners).
 
-- **Achar que o modelo "sabe" coisas.** Ele gera texto plausível. Para fatos sobre o seu negócio, use RAG. Para fatos do mundo, confira a fonte.
-- **Testar com um exemplo só.** Um prompt que funciona uma vez pode falhar em 1 de cada 5 tentativas. Teste com pelo menos 10 entradas diferentes.
-- **Colocar a chave da API no código.** Use variável de ambiente ou um arquivo `.env` fora do Git. O curso ensina isso na lição 00.
-- **Pular direto para fine-tuning.** Quase sempre um prompt melhor ou RAG resolve, com uma fração do custo. Fine-tuning é a última opção, não a primeira.
+Quatro tropeços que valem evitar desde já. Tratar o modelo como fonte de fatos: ele gera texto plausível, então use RAG para dados do seu negócio e confira a fonte para o resto. Testar um prompt com um exemplo só: algo que funciona uma vez pode falhar uma vez em cada cinco, então teste com pelo menos dez entradas. Colocar a chave da API no código: use variável de ambiente ou um `.env` fora do Git, como a lição 00 mostra. E partir para fine-tuning cedo: um prompt melhor ou RAG resolvem a maioria dos casos por uma fração do custo.
 
-## Exercícios para fixar
-
-1. No classificador, adicione a categoria `elogio_com_ressalva` e escreva 10 mensagens de teste. Conte quantas o modelo acerta com e sem os exemplos no prompt.
-2. No chat, limite o histórico às últimas 6 mensagens, mantendo sempre a mensagem `system`.
-3. No RAG, faça uma pergunta cuja resposta não está nos documentos ("Vocês aceitam boleto?"). O modelo admite que não sabe ou inventa? Mude o prompt até ele admitir.
-4. Troque `llama3.2` por um modelo maior (por exemplo, `qwen2.5:7b`) e compare as respostas dos exercícios anteriores.
+Quando os quatro programas estiverem rodando, troque `llama3.2` por um modelo maior, como `qwen2.5:7b`, e repita os testes. Compare onde o modelo maior acerta mais e onde a diferença não compensa a lentidão.
 
 ## Créditos
 
-Curso original: [microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners), © Microsoft Corporation, licença MIT. A ordem das lições, os exemplos e as opiniões deste texto são meus e não foram revisados pela Microsoft. Os nomes dos modelos do Ollama (`llama3.2`, `nomic-embed-text`, `qwen2.5:7b`) existiam em dezembro de 2026; se algum sumir, troque por um equivalente da [biblioteca do Ollama](https://ollama.com/library).
+Curso original: [microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners), © Microsoft Corporation, licença MIT. Conferi o repositório em dezembro de 2026; se algo mudou depois, vale o que está lá. A ordem das lições, os exemplos e as opiniões deste texto são meus e não foram revisados pela Microsoft. Os modelos do Ollama citados (`llama3.2`, `nomic-embed-text`, `qwen2.5:7b`) existiam em dezembro de 2026; se algum sumir, troque por um equivalente da [biblioteca do Ollama](https://ollama.com/library).

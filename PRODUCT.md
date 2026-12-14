@@ -38,7 +38,7 @@ Engenheiro de Software Sênior, full stack com IA aplicada; experiência desde d
 - Enquanto não houver texto publicado, a home mostra uma mensagem honesta de "nenhum texto ainda" em vez de posts inventados.
 - Visual definido pelo usuário: dev / cyber / hacking.
 - Desde dez/2026, direção visual "Laboratório", escolhida pelo usuário a partir de uma referência própria: fundo escuro, brilho verde, títulos grandes em Inter Tight com degradê, texto em Inter, código em Geist Mono. A demo de temperatura abre a home; no post, índice, comando final e curso de origem ficam numa coluna fixa ao lado do texto. Ainda não há tema claro.
-- Guias: no cabeçalho do post, `order` define a posição na trilha (01, 02...) e `run` o comando final mostrado nos cartões. No corpo, `<!-- demo:temperatura -->` insere a demo interativa e `<!-- video:ID_DO_YOUTUBE|Título -->` um vídeo que só carrega no clique. Página /[lang]/guias lista os guias com filtro por tema, derivado das tags.
+- Guias: no cabeçalho do post, `order` define a posição na trilha (01, 02...) e `run` o comando final mostrado nos cartões. No corpo, `<!-- demo:NOME -->` insere um laboratório interativo (temperatura, top-p, quantizacao, memoria, agente, limiar; a lista fica em components/labs/Labs.tsx, e um nome desconhecido quebra o build), `<!-- lacuna: texto -->` marca um ponto que só o autor pode preencher (aparece no `npm run dev`, some no site publicado) e `<!-- video:ID_DO_YOUTUBE|Título -->` um vídeo que só carrega no clique. Página /[lang]/guias lista os guias com filtro por tema, derivado das tags.
 
 ## Brand Commitments
 
